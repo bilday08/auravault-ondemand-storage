@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Sparkles } from "lucide-react";
-import { SignInForm } from "@/components/auth-forms";
-import { Button } from "@/components/ui/button";
-import { signInDemo } from "@/app/actions/auth";
+import { AuthSwitcher, SignInForm } from "@/components/auth-forms";
+import { DemoBlock } from "../demo-block";
 
 export const metadata: Metadata = { title: "Đăng nhập" };
 
@@ -16,27 +14,14 @@ export default async function SignInPage({ searchParams }: PageProps<"/dang-nhap
   const next = typeof sp.next === "string" ? sp.next : undefined;
   const error = typeof sp.error === "string" ? ERRORS[sp.error] : undefined;
   return (
-    <div className="rounded-3xl border bg-card p-6 shadow-xl shadow-primary/5 md:p-8">
-      <h1 className="text-3xl font-extrabold">Đăng nhập</h1>
-      <p className="mt-1 text-muted-foreground">Vào “Kho của tôi” để xem ảnh từng thùng, gia hạn hoặc rút đồ.</p>
-
-      <form action={signInDemo} className="mt-6">
-        <input type="hidden" name="next" value={next ?? ""} />
-        <Button type="submit" variant="cta" size="lg" className="w-full">
-          <Sparkles data-icon="inline-start" /> Dùng tài khoản demo
-        </Button>
-        <p className="mt-2 text-center text-sm text-muted-foreground">Xem ngay kịch bản mẫu: 8 thùng đang gửi kho tại Bình Thạnh.</p>
-      </form>
-      {error && (
-        <p role="alert" className="mt-3 rounded-lg bg-danger-soft px-3 py-2 text-sm font-medium text-destructive">
-          {error}
-        </p>
-      )}
-
-      <div className="my-6 flex items-center gap-3 text-sm text-muted-foreground">
-        <span className="h-px flex-1 bg-border" /> hoặc đăng nhập bằng email <span className="h-px flex-1 bg-border" />
+    <>
+      <div className="flex flex-col gap-1.5 text-center">
+        <h1 className="text-[28px] leading-9 font-extrabold">Kho riêng trong điện thoại</h1>
+        <p className="text-[17px] leading-normal text-neutral-600">Đăng nhập để xem ảnh từng thùng, gia hạn hay đặt giao lại chỉ với 1–2 chạm.</p>
       </div>
+      <AuthSwitcher active="signin" next={next} />
       <SignInForm next={next} />
-    </div>
+      <DemoBlock next={next} error={error} />
+    </>
   );
 }

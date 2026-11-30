@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SignUpForm } from "@/components/auth-forms";
+import { AuthSwitcher, SignUpForm } from "@/components/auth-forms";
+import { DemoBlock } from "../demo-block";
 
 export const metadata: Metadata = { title: "Đăng ký" };
 
@@ -7,12 +8,14 @@ export default async function SignUpPage({ searchParams }: PageProps<"/dang-ky">
   const sp = await searchParams;
   const next = typeof sp.next === "string" ? sp.next : undefined;
   return (
-    <div className="rounded-3xl border bg-card p-6 shadow-xl shadow-primary/5 md:p-8">
-      <h1 className="text-3xl font-extrabold">Đăng ký nhanh</h1>
-      <p className="mt-1 text-muted-foreground">Chưa đến 1 phút — dùng ngay để đặt lịch lấy đồ.</p>
-      <div className="mt-6">
-        <SignUpForm next={next} />
+    <>
+      <div className="flex flex-col gap-1.5 text-center">
+        <h1 className="text-[28px] leading-9 font-extrabold">Kho riêng trong điện thoại</h1>
+        <p className="text-[17px] leading-normal text-neutral-600">Đăng ký chưa đến 1 phút – đặt lịch lấy đồ và theo dõi từng thùng ngay trên điện thoại.</p>
       </div>
-    </div>
+      <AuthSwitcher active="signup" next={next} />
+      <SignUpForm next={next} />
+      <DemoBlock next={next} />
+    </>
   );
 }
