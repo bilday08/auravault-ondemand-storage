@@ -1,41 +1,80 @@
 import QRCode from "qrcode";
+import { CircleCheck, CircleX, Clock, MapPin, PackageCheck, Truck, Wallet, Warehouse, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { BOX_STATUS_LABEL, DELIVERY_STATUS_LABEL, ORDER_STATUS_LABEL, type BoxStatus, type DeliveryStatus, type OrderStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const BOX_TONE: Record<BoxStatus, string> = {
-  awaiting_pickup: "bg-warning-soft text-warning",
-  picked_up: "bg-info-soft text-info",
-  stored: "bg-success-soft text-success",
-  out_for_delivery: "bg-accent text-accent-foreground",
-  returned: "bg-muted text-muted-foreground",
-};
+// Badge trạng thái theo design system: pill, icon 18px + chữ 15px đậm, nền sắc độ 100 / chữ 800.
+const TONE = {
+  warning: "bg-warning-100 text-warning-800 border-warning-800/15",
+  info: "bg-info-100 text-info-800 border-info-800/15",
+  success: "bg-success-100 text-success-800 border-success-800/15",
+  primary: "bg-primary-100 text-primary-800 border-primary-800/15",
+  neutral: "bg-neutral-100 text-neutral-600 border-neutral-600/15",
+} as const;
 
-export function BoxStatusBadge({ status, className }: { status: BoxStatus; className?: string }) {
+type Tone = keyof typeof TONE;
+
+function StatusPill({ tone, icon: Icon, children, className }: { tone: Tone; icon: LucideIcon; children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap", BOX_TONE[status], className)}>
-      {BOX_STATUS_LABEL[status]}
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[15px] leading-tight font-bold whitespace-nowrap", TONE[tone], className)}>
+      <Icon aria-hidden className="size-[18px] shrink-0" strokeWidth={2} />
+      {children}
     </span>
   );
 }
 
-const ORDER_TONE: Record<OrderStatus, string> = {
-  pending_payment: "bg-warning-soft text-warning",
-  scheduled: "bg-info-soft text-info",
-  picking_up: "bg-info-soft text-info",
-  stored: "bg-success-soft text-success",
-  returning: "bg-accent text-accent-foreground",
-  completed: "bg-muted text-muted-foreground",
-  cancelled: "bg-muted text-muted-foreground",
+const BOX_STYLE: Record<BoxStatus, [Tone, LucideIcon]> = {
+  awaiting_pickup: ["warning", Clock],
+  picked_up: ["info", PackageCheck],
+  stored: ["success", Warehouse],
+  out_for_delivery: ["primary", Truck],
+  returned: ["neutral", CircleCheck],
+};
+
+export function BoxStatusBadge({ status, className }: { status: BoxStatus; className?: string }) {
+  const [tone, icon] = BOX_STYLE[status];
+  return (
+    <StatusPill tone={tone} icon={icon} className={className}>
+      {BOX_STATUS_LABEL[status]}
+    </StatusPill>
+  );
+}
+
+const ORDER_STYLE: Record<OrderStatus, [Tone, LucideIcon]> = {
+  pending_payment: ["warning", Wallet],
+  scheduled: ["warning", Clock],
+  picking_up: ["info", Truck],
+  stored: ["success", Warehouse],
+  returning: ["primary", Truck],
+  completed: ["neutral", CircleCheck],
+  cancelled: ["neutral", CircleX],
 };
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
-  return <span className={cn("inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold", ORDER_TONE[status])}>{ORDER_STATUS_LABEL[status]}</span>;
+  const [tone, icon] = ORDER_STYLE[status];
+  return (
+    <StatusPill tone={tone} icon={icon}>
+      {ORDER_STATUS_LABEL[status]}
+    </StatusPill>
+  );
 }
 
+const DELIVERY_STYLE: Record<DeliveryStatus, [Tone, LucideIcon]> = {
+  scheduled: ["warning", Clock],
+  en_route: ["info", Truck],
+  arrived: ["primary", MapPin],
+  done: ["success", CircleCheck],
+  cancelled: ["neutral", CircleX],
+};
+
 export function DeliveryStatusBadge({ status }: { status: DeliveryStatus }) {
-  const tone = status === "done" ? "bg-success-soft text-success" : status === "en_route" || status === "arrived" ? "bg-accent text-accent-foreground" : "bg-info-soft text-info";
-  return <span className={cn("inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold", tone)}>{DELIVERY_STATUS_LABEL[status]}</span>;
+  const [tone, icon] = DELIVERY_STYLE[status];
+  return (
+    <StatusPill tone={tone} icon={icon}>
+      {DELIVERY_STATUS_LABEL[status]}
+    </StatusPill>
+  );
 }
 
 /** QR định danh thùng — trỏ tới /q/<mã thùng>. */

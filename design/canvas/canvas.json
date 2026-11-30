@@ -1,0 +1,540 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-30T07:42:32Z"
+ },
+ "title": "Aura Vault – Design System & Website",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "design-system",
+   "name": "Design System"
+  },
+  {
+   "id": "website",
+   "name": "Website (5 trang × 2)"
+  },
+  {
+   "id": "app",
+   "name": "App khách hàng"
+  },
+  {
+   "id": "admin",
+   "name": "Trang quản trị"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 15704,
+   "title": "Design System – Aura Vault",
+   "page": "design-system"
+  },
+  "Home-Desktop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 6746,
+   "title": "/ – Trang chủ – Desktop",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Home-Mobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 10438,
+   "title": "/ – Trang chủ – Mobile",
+   "page": "website",
+   "is_interactive": true
+  },
+  "BangGia-Desktop.dc.html": {
+   "x": 2150,
+   "y": 0,
+   "w": 1440,
+   "h": 5157,
+   "title": "/bang-gia – Bảng giá – Desktop",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "BangGia-Mobile.dc.html": {
+   "x": 3670,
+   "y": 0,
+   "w": 390,
+   "h": 9150,
+   "title": "/bang-gia – Bảng giá – Mobile",
+   "page": "website",
+   "is_interactive": true
+  },
+  "AnToan-Desktop.dc.html": {
+   "x": 4300,
+   "y": 0,
+   "w": 1440,
+   "h": 4989,
+   "title": "/an-toan – An toàn & Bảo quản – Desktop",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AnToan-Mobile.dc.html": {
+   "x": 5820,
+   "y": 0,
+   "w": 390,
+   "h": 8528,
+   "title": "/an-toan – An toàn & Bảo quản – Mobile",
+   "page": "website",
+   "is_interactive": true
+  },
+  "QuyTrinh-Desktop.dc.html": {
+   "x": 6450,
+   "y": 0,
+   "w": 1440,
+   "h": 3619,
+   "title": "/quy-trinh – Quy trình hoạt động – Desktop",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "QuyTrinh-Mobile.dc.html": {
+   "x": 7970,
+   "y": 0,
+   "w": 390,
+   "h": 7125,
+   "title": "/quy-trinh – Quy trình hoạt động – Mobile",
+   "page": "website",
+   "is_interactive": true
+  },
+  "HoiDap-Desktop.dc.html": {
+   "x": 8600,
+   "y": 0,
+   "w": 1440,
+   "h": 4510,
+   "title": "/hoi-dap – Đánh giá & Hỏi đáp – Desktop",
+   "page": "website",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HoiDap-Mobile.dc.html": {
+   "x": 10120,
+   "y": 0,
+   "w": 390,
+   "h": 5631,
+   "title": "/hoi-dap – Đánh giá & Hỏi đáp – Mobile",
+   "page": "website",
+   "is_interactive": true
+  },
+  "UserFlow.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2804,
+   "h": 968,
+   "title": "User flow – 7 bước: đặt gói → gia hạn",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-DangNhap-Mobile.dc.html": {
+   "x": 0,
+   "y": 1388,
+   "w": 390,
+   "h": 921,
+   "title": "/dang-nhap – Đăng nhập / Đăng ký – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-TaiKhoan-Mobile.dc.html": {
+   "x": 470,
+   "y": 1388,
+   "w": 390,
+   "h": 1257,
+   "title": "/app/tai-khoan – Tài khoản & xác thực CCCD – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-Kho-Mobile.dc.html": {
+   "x": 940,
+   "y": 1388,
+   "w": 390,
+   "h": 2555,
+   "title": "/app/kho – Kho của tôi – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-KhoRong-Mobile.dc.html": {
+   "x": 1410,
+   "y": 1388,
+   "w": 390,
+   "h": 844,
+   "title": "/app/kho – Kho của tôi (trạng thái rỗng) – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-KhoTai-Mobile.dc.html": {
+   "x": 1880,
+   "y": 1388,
+   "w": 390,
+   "h": 844,
+   "title": "/app/kho – Kho của tôi (đang tải) – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-GiaHan-Mobile.dc.html": {
+   "x": 2350,
+   "y": 1388,
+   "w": 390,
+   "h": 844,
+   "title": "/app/kho – Gia hạn / Dời lịch (bottom sheet) – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-ChiTietThung-Mobile.dc.html": {
+   "x": 2820,
+   "y": 1388,
+   "w": 390,
+   "h": 1913,
+   "title": "/app/kho/[ma-thung] – Chi tiết thùng – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-Kho-Desktop.dc.html": {
+   "x": 3290,
+   "y": 1388,
+   "w": 1440,
+   "h": 1355,
+   "title": "/app/kho – Kho của tôi – Desktop",
+   "page": "app",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "App-DatLich-B1-Mobile.dc.html": {
+   "x": 0,
+   "y": 4363,
+   "w": 390,
+   "h": 1888,
+   "title": "/app/dat-lich – Đặt dịch vụ · B1 Chọn gói – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-DatLich-B2-Mobile.dc.html": {
+   "x": 470,
+   "y": 4363,
+   "w": 390,
+   "h": 1340,
+   "title": "/app/dat-lich – Đặt dịch vụ · B2 Dịch vụ gia tăng – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-DatLich-B3-Mobile.dc.html": {
+   "x": 940,
+   "y": 4363,
+   "w": 390,
+   "h": 1618,
+   "title": "/app/dat-lich – Đặt dịch vụ · B3 Lịch & vận chuyển – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-DatLich-B4-Mobile.dc.html": {
+   "x": 1410,
+   "y": 4363,
+   "w": 390,
+   "h": 2975,
+   "title": "/app/dat-lich – Đặt dịch vụ · B4 Xác nhận & thanh toán – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-DatLich-B1-Desktop.dc.html": {
+   "x": 1880,
+   "y": 4363,
+   "w": 1440,
+   "h": 1485,
+   "title": "/app/dat-lich – Đặt dịch vụ · B1 Chọn gói – Desktop",
+   "page": "app",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "App-DatLich-B2-Desktop.dc.html": {
+   "x": 3400,
+   "y": 4363,
+   "w": 1440,
+   "h": 1218,
+   "title": "/app/dat-lich – Đặt dịch vụ · B2 Dịch vụ gia tăng – Desktop",
+   "page": "app",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "App-DatLich-B3-Desktop.dc.html": {
+   "x": 4920,
+   "y": 4363,
+   "w": 1440,
+   "h": 1289,
+   "title": "/app/dat-lich – Đặt dịch vụ · B3 Lịch & vận chuyển – Desktop",
+   "page": "app",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "App-DatLich-B4-Desktop.dc.html": {
+   "x": 6440,
+   "y": 4363,
+   "w": 1440,
+   "h": 1754,
+   "title": "/app/dat-lich – Đặt dịch vụ · B4 Xác nhận & thanh toán – Desktop",
+   "page": "app",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "App-RutDo-Mobile.dc.html": {
+   "x": 0,
+   "y": 7758,
+   "w": 390,
+   "h": 1767,
+   "title": "/app/rut-do – Rút đồ lẻ / Đặt giao lại – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-TheoDoi-Mobile.dc.html": {
+   "x": 470,
+   "y": 7758,
+   "w": 390,
+   "h": 1190,
+   "title": "/app/don/[ma-don]/theo-doi – Theo dõi chuyến xe – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-BanGiao-Mobile.dc.html": {
+   "x": 940,
+   "y": 7758,
+   "w": 390,
+   "h": 1748,
+   "title": "/app/don/[ma-don]/ban-giao – Ký bàn giao điện tử – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-BienNhan-Mobile.dc.html": {
+   "x": 1410,
+   "y": 7758,
+   "w": 390,
+   "h": 1032,
+   "title": "/app/don/[ma-don]/ban-giao – Biên nhận sau khi ký – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-Vi-Mobile.dc.html": {
+   "x": 1880,
+   "y": 7758,
+   "w": 390,
+   "h": 1659,
+   "title": "/app/vi – Ví & Hợp đồng – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-HoTro-Mobile.dc.html": {
+   "x": 2350,
+   "y": 7758,
+   "w": 390,
+   "h": 1341,
+   "title": "/app/ho-tro – Hỗ trợ & yêu cầu bồi thường – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-ThongBao-Mobile.dc.html": {
+   "x": 2820,
+   "y": 7758,
+   "w": 390,
+   "h": 1711,
+   "title": "/app/thong-bao – Thông báo – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "App-DanhGia-Mobile.dc.html": {
+   "x": 3290,
+   "y": 7758,
+   "w": 390,
+   "h": 1134,
+   "title": "/app/thong-bao – Đánh giá sau khi nhận hàng – Mobile",
+   "page": "app",
+   "is_interactive": true
+  },
+  "Admin-DonHang-Desktop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1185,
+   "title": "/admin – Danh sách đơn – Desktop",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Admin-DonHangRong-Desktop.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 798,
+   "title": "/admin – Danh sách đơn (trạng thái rỗng) – Desktop",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Admin-DonHangTai-Desktop.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 710,
+   "title": "/admin – Danh sách đơn (đang tải) – Desktop",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Admin-ChiTietDon-Desktop.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1698,
+   "title": "/admin/don/[ma-don] – Chi tiết đơn – Desktop",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Admin-Kho-Desktop.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "/admin/kho – Khu kho – Desktop",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Home-Desktop.dc.html",
+  "Home-Mobile.dc.html",
+  "BangGia-Desktop.dc.html",
+  "BangGia-Mobile.dc.html",
+  "AnToan-Desktop.dc.html",
+  "AnToan-Mobile.dc.html",
+  "QuyTrinh-Desktop.dc.html",
+  "QuyTrinh-Mobile.dc.html",
+  "HoiDap-Desktop.dc.html",
+  "HoiDap-Mobile.dc.html",
+  "UserFlow.dc.html",
+  "App-DangNhap-Mobile.dc.html",
+  "App-TaiKhoan-Mobile.dc.html",
+  "App-Kho-Mobile.dc.html",
+  "App-KhoRong-Mobile.dc.html",
+  "App-KhoTai-Mobile.dc.html",
+  "App-GiaHan-Mobile.dc.html",
+  "App-ChiTietThung-Mobile.dc.html",
+  "App-Kho-Desktop.dc.html",
+  "App-DatLich-B1-Mobile.dc.html",
+  "App-DatLich-B2-Mobile.dc.html",
+  "App-DatLich-B3-Mobile.dc.html",
+  "App-DatLich-B4-Mobile.dc.html",
+  "App-DatLich-B1-Desktop.dc.html",
+  "App-DatLich-B2-Desktop.dc.html",
+  "App-DatLich-B3-Desktop.dc.html",
+  "App-DatLich-B4-Desktop.dc.html",
+  "App-RutDo-Mobile.dc.html",
+  "App-TheoDoi-Mobile.dc.html",
+  "App-BanGiao-Mobile.dc.html",
+  "App-BienNhan-Mobile.dc.html",
+  "App-Vi-Mobile.dc.html",
+  "App-HoTro-Mobile.dc.html",
+  "App-ThongBao-Mobile.dc.html",
+  "App-DanhGia-Mobile.dc.html",
+  "Admin-DonHang-Desktop.dc.html",
+  "Admin-DonHangRong-Desktop.dc.html",
+  "Admin-DonHangTai-Desktop.dc.html",
+  "Admin-ChiTietDon-Desktop.dc.html",
+  "Admin-Kho-Desktop.dc.html"
+ ],
+ "notes": {
+  "t-home": {
+   "x": 0,
+   "y": -300,
+   "text": "/  Trang chủ",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "website"
+  },
+  "t-banggia": {
+   "x": 2150,
+   "y": -300,
+   "text": "/bang-gia  Bảng giá",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "website"
+  },
+  "t-antoan": {
+   "x": 4300,
+   "y": -300,
+   "text": "/an-toan  An toàn & Bảo quản",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "website"
+  },
+  "t-quytrinh": {
+   "x": 6450,
+   "y": -300,
+   "text": "/quy-trinh  Quy trình hoạt động",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "website"
+  },
+  "t-hoidap": {
+   "x": 8600,
+   "y": -300,
+   "text": "/hoi-dap  Đánh giá & Hỏi đáp",
+   "kind": "title1",
+   "maxW": 1910,
+   "page": "website"
+  },
+  "app-r0": {
+   "x": 0,
+   "y": -300,
+   "text": "User flow – 7 bước của khách",
+   "kind": "title1",
+   "maxW": 2804,
+   "page": "app"
+  },
+  "app-r1": {
+   "x": 0,
+   "y": 1088,
+   "text": "Đăng nhập · Tài khoản · Kho của tôi",
+   "kind": "title1",
+   "maxW": 4730,
+   "page": "app"
+  },
+  "app-r2": {
+   "x": 0,
+   "y": 4063,
+   "text": "/app/dat-lich  Đặt dịch vụ – wizard 4 bước (Mobile + Desktop)",
+   "kind": "title1",
+   "maxW": 7880,
+   "page": "app"
+  },
+  "app-r3": {
+   "x": 0,
+   "y": 7458,
+   "text": "Rút đồ · Chuyến xe · Bàn giao · Ví · Hỗ trợ · Thông báo",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "app"
+  },
+  "admin-r0": {
+   "x": 0,
+   "y": -300,
+   "text": "Trang quản trị nhân viên – Desktop 1440",
+   "kind": "title1",
+   "maxW": 7520,
+   "page": "admin"
+  }
+ },
+ "designSystems": []
+}

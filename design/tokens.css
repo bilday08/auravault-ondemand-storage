@@ -1,0 +1,50 @@
+/* app/globals.css – Tailwind CSS v4 */
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+
+  --color-primary-50: #F1F7F6;   --color-primary-100: #E6F0EF;
+  --color-primary-200: #CFE6E3;  --color-primary-300: #9FCBC6;
+  --color-primary-500: #1E8A84;  --color-primary-600: #14746F;
+  --color-primary-700: #0F5E5B;  /* brand */
+  --color-primary-800: #0B4744;  --color-primary-900: #083634;
+
+  --color-accent-50: #FFFBEB;    --color-accent-100: #FEF3C7;
+  --color-accent-300: #FCD34D;   --color-accent-500: #F59E0B; /* CTA */
+  --color-accent-600: #D97706;   --color-accent-800: #78350F;
+  --color-on-accent: #1F1300;
+
+  --color-neutral-0: #FFFFFF;     --color-neutral-50: #FBF8F3;
+  --color-neutral-100: #F3EEE6;  --color-neutral-150: #EFE7DA;
+  --color-neutral-200: #E6DFD3;  --color-neutral-400: #8C8273;
+  --color-neutral-600: #4F5B58;  --color-neutral-900: #1C2A2A;
+
+  --color-success-100: #DCFCE7; --color-success-700: #15803D; --color-success-800: #166534;
+  --color-warning-100: #FEF3C7; --color-warning-700: #B45309; --color-warning-800: #92400E;
+  --color-danger-100: #FEE2E2;  --color-danger-700: #B91C1C;  --color-danger-800: #991B1B;
+  --color-info-100: #DBEAFE;    --color-info-700: #1D4ED8;    --color-info-800: #1E40AF;
+  --color-zalo-500: #0068FF;    --color-zalo-600: #0057D9;
+
+  --text-display: 3.5rem;  --text-display--line-height: 4rem;
+  --text-h1: 2.75rem;      --text-h1--line-height: 3.25rem;
+  --text-h2: 2.25rem;      --text-h2--line-height: 2.75rem;
+  --text-h3: 1.75rem;      --text-h3--line-height: 2.25rem;
+  --text-h4: 1.375rem;     --text-h4--line-height: 1.875rem;
+  --text-body-lg: 1.125rem; --text-body-lg--line-height: 1.75rem;
+  --text-body: 1rem;       --text-body--line-height: 1.625rem;
+  --text-caption: 0.875rem; --text-caption--line-height: 1.25rem;
+  --text-price-xl: 2.5rem; --text-price-xl--line-height: 3rem;
+  --text-price: 1.25rem;   --text-price--line-height: 1.75rem;
+  --text-button: 1.125rem; --text-button--line-height: 1.5rem;
+
+  --spacing: 0.25rem; /* 4px → p-4 = 16px */
+
+  --radius-sm: 8px;  --radius-md: 12px; --radius-lg: 16px;
+  --radius-xl: 20px; --radius-2xl: 28px;
+
+  --shadow-sm: 0 1px 2px rgba(28,42,42,0.06), 0 1px 1px rgba(28,42,42,0.04);
+  --shadow-md: 0 4px 12px rgba(28,42,42,0.08);
+  --shadow-lg: 0 12px 32px rgba(15,94,91,0.12);
+  --shadow-xl: 0 24px 48px rgba(15,94,91,0.18);
+}
+
+/* Ví dụ: <a class="h-14 px-6 rounded-md bg-accent-500 text-on-accent text-button font-bold hover:bg-accent-600">Đặt lịch ngay</a> */

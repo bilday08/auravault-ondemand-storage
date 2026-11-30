@@ -1,16 +1,19 @@
 import Link from "next/link";
+import { Camera, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
   return (
-    <Link href={href} className={cn("inline-flex items-center gap-2 font-bold text-primary", className)}>
-      <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground" aria-hidden>
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M3 8.5 12 4l9 4.5v9L12 22l-9-4.5v-9Z" strokeLinejoin="round" />
-          <path d="M3 8.5 12 13l9-4.5M12 13v9" strokeLinejoin="round" />
+    <Link href={href} aria-label="Aura Vault – Trang chủ" className={cn("inline-flex min-h-12 items-center gap-2.5 text-primary-700", className)}>
+      <span className="grid size-10 shrink-0 place-items-center rounded-md bg-primary-700" aria-hidden>
+        <svg viewBox="0 0 24 24" className="size-[25px]" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 9.5 12 5l8 4.5v8.2a1.3 1.3 0 0 1-.7 1.15L12 22l-7.3-3.15A1.3 1.3 0 0 1 4 17.7z" />
+          <path d="M4 9.5 12 14l8-4.5" />
+          <path d="M12 14v8" />
+          <circle cx="12" cy="10.2" r="0.6" fill="#fff" />
         </svg>
       </span>
-      <span className="text-xl tracking-tight">Aura Vault</span>
+      <span className="text-[22px] leading-none font-extrabold tracking-[-0.02em]">Aura Vault</span>
     </Link>
   );
 }
@@ -23,59 +26,65 @@ export function ZaloIcon({ className }: { className?: string }) {
   );
 }
 
-/** Khung ảnh placeholder có chú thích nội dung (theo yêu cầu prompt design). */
+const PLACEHOLDER_TONES = {
+  teal: "bg-primary-100 text-primary-800 [background-image:repeating-linear-gradient(135deg,rgba(15,94,91,0.08)_0_2px,transparent_2px_14px)]",
+  amber: "bg-accent-100 text-accent-800 [background-image:repeating-linear-gradient(135deg,rgba(120,53,15,0.08)_0_2px,transparent_2px_14px)]",
+  stone: "bg-neutral-150 text-[#5c5142] [background-image:repeating-linear-gradient(135deg,rgba(107,94,75,0.09)_0_2px,transparent_2px_14px)]",
+} as const;
+
+/** Khung ảnh placeholder: nền sọc chéo + icon + chú thích nội dung (theo design system). */
 export function ImagePlaceholder({
   caption,
   className,
   tone = "teal",
+  icon: Icon = Camera,
 }: {
   caption: string;
   className?: string;
-  tone?: "teal" | "amber" | "stone";
+  tone?: keyof typeof PLACEHOLDER_TONES;
+  icon?: LucideIcon;
 }) {
-  const tones = {
-    teal: "from-secondary to-[#cfe3e1] text-secondary-foreground",
-    amber: "from-accent to-[#fde68a] text-accent-foreground",
-    stone: "from-muted to-[#e7dccb] text-muted-foreground",
-  };
   return (
     <div
       role="img"
       aria-label={caption}
       className={cn(
-        "relative flex items-end overflow-hidden rounded-2xl bg-gradient-to-br p-4",
-        tones[tone],
+        "flex flex-col items-center justify-center gap-2 overflow-hidden rounded-[18px] p-3 text-center",
+        PLACEHOLDER_TONES[tone],
         className,
       )}
     >
-      <svg className="absolute inset-0 m-auto size-16 opacity-25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <circle cx="9" cy="10" r="2" />
-        <path d="m21 16-5-5-8 8" />
-      </svg>
-      <span className="relative rounded-md bg-white/80 px-2 py-1 text-sm font-medium">{caption}</span>
+      <Icon aria-hidden className="size-7 shrink-0" strokeWidth={1.75} />
+      <span className="max-w-[280px] text-[15px] leading-snug font-semibold">{caption}</span>
     </div>
   );
 }
 
 export function SectionHeading({
   eyebrow,
+  eyebrowIcon: EyebrowIcon,
   title,
   description,
   className,
   align = "left",
 }: {
   eyebrow?: string;
+  eyebrowIcon?: LucideIcon;
   title: string;
   description?: string;
   className?: string;
   align?: "left" | "center";
 }) {
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">{eyebrow}</p>}
-      <h2 className="text-3xl font-bold md:text-4xl">{title}</h2>
-      {description && <p className="mt-3 text-lg text-muted-foreground">{description}</p>}
+    <div className={cn("flex max-w-3xl flex-col gap-4", align === "center" && "mx-auto items-center text-center", className)}>
+      {eyebrow && (
+        <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary-100 px-3.5 py-1.5 text-[15px] leading-snug font-bold text-primary-700">
+          {EyebrowIcon && <EyebrowIcon aria-hidden className="size-[18px] shrink-0" strokeWidth={1.75} />}
+          {eyebrow}
+        </span>
+      )}
+      <h2 className="text-[28px] leading-9 font-extrabold tracking-[-0.02em] md:text-[40px] md:leading-[48px]">{title}</h2>
+      {description && <p className="text-body-lg text-neutral-600 md:text-[19px] md:leading-[1.6]">{description}</p>}
     </div>
   );
 }
