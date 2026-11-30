@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { DEMO_CUSTOMER } from "@/lib/demo";
 
 export type AuthState = { error?: string } | undefined;
@@ -43,7 +44,7 @@ export async function signInDemo(formData: FormData) {
 }
 
 export async function signUp(_: AuthState, formData: FormData): Promise<AuthState> {
-  if (!configured()) return { error: NOT_CONFIGURED };
+  if (!configured() || !process.env.SUPABASE_SECRET_KEY) return { error: NOT_CONFIGURED };
   const parsed = z
     .object({
       full_name: z.string().trim().min(2, "Vui lòng nhập họ tên"),
@@ -54,18 +55,22 @@ export async function signUp(_: AuthState, formData: FormData): Promise<AuthStat
     .safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
+  // Tạo tài khoản qua Admin API với email đã xác nhận → người dùng thử dùng được ngay,
+  // không phụ thuộc cài đặt "Confirm email" và không bị giới hạn gửi email của Supabase.
+  const { error: createError } = await createAdminClient().auth.admin.createUser({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { full_name: parsed.data.full_name, phone: parsed.data.phone } },
+    email_confirm: true,
+    user_metadata: { full_name: parsed.data.full_name, phone: parsed.data.phone },
   });
-  if (error) {
-    return { error: error.message.includes("registered") ? "Email này đã có tài khoản — hãy đăng nhập." : "Không đăng ký được, thử lại sau." };
+  if (createError) {
+    const exists = /already|registered|exists/i.test(createError.message);
+    return { error: exists ? "Email này đã có tài khoản — hãy đăng nhập." : "Không đăng ký được, thử lại sau." };
   }
-  if (!data.session) {
-    return { error: "Tài khoản đã tạo nhưng cần xác nhận email. (Quản trị: tắt Confirm email trong Supabase.)" };
-  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email: parsed.data.email, password: parsed.data.password });
+  if (error) return { error: "Đã tạo tài khoản — vui lòng đăng nhập." };
   redirect(safeNext(formData.get("next")));
 }
 

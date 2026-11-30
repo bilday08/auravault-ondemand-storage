@@ -29,7 +29,7 @@ npm run dev                   # http://localhost:3000
 | `NEXT_PUBLIC_ZALO_URL`, `NEXT_PUBLIC_HOTLINE` | Thông tin liên hệ hiển thị |
 | `DEMO_ADMIN_PASSWORD` | Tự đặt — mật khẩu tài khoản `admin.demo@auravault.test` |
 
-Supabase: **Authentication → Sign In / Providers → Email → tắt "Confirm email"** để người dùng thử đăng ký là dùng được ngay.
+Đăng ký tạo tài khoản qua Admin API (email đánh dấu đã xác nhận) nên **không cần tắt "Confirm email"** trong Supabase — người dùng thử đăng ký là dùng được ngay.
 
 Tài khoản khách demo (công khai, nút "Dùng tài khoản demo"): `khach.demo@auravault.test`. Trước buổi demo chạy `npm run seed -- --reset` để khôi phục dữ liệu mẫu.
 
