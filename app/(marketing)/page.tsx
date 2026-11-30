@@ -1,124 +1,163 @@
 import Link from "next/link";
-import { ArrowRight, Camera, Droplets, QrCode, ShieldCheck } from "lucide-react";
-import { SectionHeading, ZaloIcon } from "@/components/brand";
+import { ArrowRight, BadgeCheck, Calendar, CircleHelp, Layers, ListChecks, Lock, QrCode, ShieldCheck, Smartphone, Star, Warehouse } from "lucide-react";
+import { ImagePlaceholder, SectionHeading } from "@/components/brand";
 import { buttonVariants } from "@/components/ui/button";
 import { QuickQuote } from "@/components/pricing/quick-quote";
-import { CommitmentStrip, FaqList, HowItWorks, SegmentCards, Testimonials, VaultPreview } from "@/components/marketing/sections";
+import { Chip, Container, CtaBanner, EstimateButton, HumanHelpCard, ZaloButton } from "@/components/marketing/primitives";
+import { CommitmentStrip, FaqList, HowItWorks, SegmentCards, Testimonials, VaultFeatureList, VaultPreview } from "@/components/marketing/sections";
+import { HOME_FAQ } from "@/lib/content";
 import { SITE } from "@/lib/site";
-
-const TRUST_POINTS = [
-  { icon: Camera, title: "Ảnh từng thùng", body: "Chụp lúc đóng gói tại nhà và lúc lên kệ." },
-  { icon: QrCode, title: "Seal + mã QR", body: "Niêm phong tại chỗ, quét là biết thùng ở đâu." },
-  { icon: Droplets, title: "Kho chống ẩm", body: "Xem nhiệt độ, độ ẩm khu kho ngay trên App." },
-  { icon: ShieldCheck, title: "Bảo hiểm rõ ràng", body: "Quy tắc bồi thường công khai, ký bàn giao điện tử." },
-];
 
 export default function HomePage() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-gradient-to-b from-secondary/70 to-transparent" aria-hidden />
-        <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 pt-10 pb-14 md:pt-16 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-sm font-semibold text-primary shadow-sm">
-              <span className="size-2 rounded-full bg-cta" aria-hidden /> {SITE.tagline}
-            </p>
-            <h1 className="mt-4 text-4xl leading-tight font-extrabold md:text-5xl lg:text-[56px]">
-              Dọn nhà nhẹ tênh khi xây sửa – <span className="text-primary">Gửi trọ linh hoạt theo tuần</span>
+      {/* HERO + BÁO GIÁ NHANH */}
+      <section className="pt-5 pb-12 md:pt-14 md:pb-[72px]">
+        <Container className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+          <div className="flex flex-col gap-6 lg:flex-[1_1_520px]">
+            <Chip icon={Smartphone} className="min-h-0 py-1.5 font-bold text-primary-700">
+              {SITE.tagline}
+            </Chip>
+            <h1 className="text-[32px] leading-10 font-extrabold tracking-[-0.025em] md:text-display md:leading-16">
+              Dọn nhà nhẹ tênh khi xây sửa – Gửi trọ linh hoạt theo tuần
             </h1>
-            <p className="mt-4 max-w-xl text-lg text-muted-foreground md:text-xl">
-              Nhân viên Aura Vault đến tận nhà lấy đồ, đóng gói, cất kho chống ẩm và giao lại khi bạn cần. Tính theo thùng — chỉ trả phần
-              mình dùng.
+            <p className="max-w-[560px] text-[17px] leading-[1.6] text-neutral-600 md:text-xl">
+              Kho riêng trong điện thoại – nhân viên đến tận nhà lấy, đóng gói, cất kho chống ẩm và giao lại khi bạn cần.
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="#bao-gia-nhanh" className={buttonVariants({ variant: "cta", size: "lg" })}>
-                Ước tính chi phí ngay <ArrowRight data-icon="inline-end" />
-              </Link>
-              <a href={SITE.zaloUrl} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "zalo", size: "lg" })}>
-                <ZaloIcon className="size-6" /> Chat Zalo tư vấn 1-1
-              </a>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <EstimateButton href="#bao-gia-nhanh" />
+              <ZaloButton />
             </div>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {TRUST_POINTS.map(({ icon: Icon, title, body }) => (
-                <li key={title} className="flex gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-card text-primary shadow-sm">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block font-semibold">{title}</span>
-                    <span className="block text-sm text-muted-foreground">{body}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
+              <Chip icon={BadgeCheck} tone="success">
+                Không phí ẩn
+              </Chip>
+              <Chip icon={ShieldCheck}>Bảo hiểm đến 50 triệu</Chip>
+              <Chip icon={QrCode}>Seal + mã QR từng thùng</Chip>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <ImagePlaceholder caption="Ảnh nhân viên Aura Vault đóng gói, dán seal tại nhà khách" tone="teal" icon={Lock} className="h-[180px] rounded-[20px] md:h-[200px]" />
+              <ImagePlaceholder
+                caption="Ảnh kệ kho cao, khô ráo, thùng dán mã QR"
+                tone="stone"
+                icon={Warehouse}
+                className="hidden h-[200px] rounded-[20px] sm:flex"
+              />
+            </div>
           </div>
-          <QuickQuote />
-        </div>
-        <div className="mx-auto max-w-6xl px-4 pb-14">
-          <CommitmentStrip />
-        </div>
+          <div className="lg:flex-[0_1_540px]">
+            <QuickQuote />
+          </div>
+        </Container>
       </section>
 
-      {/* PHÂN KHÚC */}
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <SectionHeading eyebrow="Chọn gói phù hợp" title="Một đầu mối lo trọn: đóng gói, vận chuyển, lưu kho, giao trả" />
-        <div className="mt-8">
-          <SegmentCards />
-        </div>
+      <CommitmentStrip />
+
+      {/* GÓI DỊCH VỤ */}
+      <section className="py-12 md:py-24">
+        <Container>
+          <SectionHeading
+            align="center"
+            eyebrow="Gói dịch vụ"
+            eyebrowIcon={Layers}
+            title="Chọn gói đúng với hoàn cảnh của bạn"
+            description="Hai nhu cầu khác nhau, hai cách tính giá khác nhau – nhưng cùng một cam kết: không phí ẩn."
+            className="max-md:mx-0 max-md:items-start max-md:text-left"
+          />
+          <div className="mt-8 md:mt-12">
+            <SegmentCards />
+          </div>
+        </Container>
       </section>
 
       {/* CÁCH HOẠT ĐỘNG */}
-      <section className="bg-card/60 py-14">
-        <div className="mx-auto max-w-6xl px-4">
-          <SectionHeading eyebrow="Cách hoạt động" title="4 bước — bạn chỉ cần báo một lần" />
-          <HowItWorks className="mt-8" />
-          <Link href="/quy-trinh" className={buttonVariants({ variant: "link", className: "mt-4 px-0 text-base" })}>
-            Xem quy trình chi tiết cho từng nhóm khách <ArrowRight data-icon="inline-end" />
-          </Link>
-        </div>
+      <section className="bg-neutral-100 py-12 md:py-24">
+        <Container>
+          <SectionHeading
+            align="center"
+            eyebrow="Quy trình"
+            eyebrowIcon={ListChecks}
+            title="Cách hoạt động – 4 bước, bạn không phải khiêng"
+            className="max-md:mx-0 max-md:items-start max-md:text-left"
+          />
+          <HowItWorks className="mt-8 md:mt-12" />
+          <div className="mt-4 flex justify-center md:mt-8">
+            <Link href="/quy-trinh" className={buttonVariants({ variant: "ghost" })}>
+              Xem quy trình chi tiết
+              <ArrowRight aria-hidden />
+            </Link>
+          </div>
+        </Container>
       </section>
 
       {/* KHO CỦA TÔI */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
-        <div>
+      <section className="bg-primary-50 py-12 md:py-24">
+        <Container className="grid gap-8 lg:grid-cols-[1fr_320px] lg:grid-rows-[auto_auto_1fr] lg:gap-x-24 lg:gap-y-8">
           <SectionHeading
             eyebrow="Kho của tôi"
-            title="Đồ ở đâu, còn nguyên không — mở điện thoại là thấy"
-            description="Mỗi thùng có mã QR, ảnh lúc đóng gói và lúc lên kệ, danh sách đồ bên trong. Theo dõi nhiệt độ, độ ẩm khu kho; gia hạn hay rút 1–2 thùng chỉ với 1 chạm."
+            eyebrowIcon={Smartphone}
+            title="Đồ cất kho mà vẫn như ở nhà – mở điện thoại là thấy"
+            description="Không còn phải hỏi “đồ của mình còn không, có bị ẩm không?”. Mọi thùng đều có ảnh, mã QR và vị trí kệ."
+            className="lg:self-end"
           />
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/dang-nhap?demo=1" className={buttonVariants({ variant: "default", size: "lg" })}>
-              Dùng thử tài khoản demo
+          <div className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-center">
+            <VaultPreview />
+          </div>
+          <VaultFeatureList />
+          <div className="hidden flex-wrap content-start gap-3 lg:flex">
+            <Link href="/app/dat-lich" className={buttonVariants({ variant: "cta", size: "lg" })}>
+              <Calendar aria-hidden />
+              Đặt lịch ngay
             </Link>
             <Link href="/an-toan" className={buttonVariants({ variant: "outline", size: "lg" })}>
-              Tiêu chuẩn an toàn
+              Xem cách bảo quản
             </Link>
           </div>
-        </div>
-        <VaultPreview />
+        </Container>
       </section>
 
       {/* ĐÁNH GIÁ */}
-      <section className="bg-card/60 py-14">
-        <div className="mx-auto max-w-6xl px-4">
-          <SectionHeading eyebrow="Khách hàng nói gì" title="Yên tâm như gửi nhà người thân" />
-          <div className="mt-8">
+      <section className="py-12 md:py-24">
+        <Container>
+          <SectionHeading
+            align="center"
+            eyebrow="Đánh giá"
+            eyebrowIcon={Star}
+            title="Khách hàng nói gì sau khi nhận lại đồ"
+            description="Mỗi đánh giá kèm ảnh bàn giao từ đơn hàng."
+            className="max-md:mx-0 max-md:items-start max-md:text-left"
+          />
+          <div className="mt-8 md:mt-12">
             <Testimonials />
           </div>
-        </div>
+          <div className="mt-6 flex justify-center md:mt-10">
+            <Link href="/hoi-dap" className={buttonVariants({ variant: "outline", className: "w-full sm:w-auto" })}>
+              Xem tất cả đánh giá
+              <ArrowRight aria-hidden />
+            </Link>
+          </div>
+        </Container>
       </section>
 
-      {/* FAQ */}
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-[1fr_1.4fr]">
-        <div>
-          <SectionHeading eyebrow="Hỏi đáp" title="Câu hỏi thường gặp" description="Đồ cấm gửi, gia hạn, bảo hiểm, thanh toán…" />
-          <Link href="/hoi-dap" className={buttonVariants({ variant: "outline", className: "mt-6" })}>
-            Xem tất cả câu hỏi
-          </Link>
-        </div>
-        <FaqList flat />
+      {/* HỎI ĐÁP */}
+      <section className="bg-neutral-100 py-12 md:py-24">
+        <Container className="grid gap-6 lg:grid-cols-[400px_1fr] lg:gap-16">
+          <div className="flex flex-col gap-6">
+            <SectionHeading eyebrow="Hỏi đáp" eyebrowIcon={CircleHelp} title="Câu hỏi thường gặp" />
+            <HumanHelpCard className="hidden lg:flex" />
+          </div>
+          <div className="flex flex-col gap-3">
+            <FaqList items={HOME_FAQ} />
+            <Link href="/hoi-dap" className={buttonVariants({ variant: "ghost", className: "self-center lg:self-start" })}>
+              Xem tất cả câu hỏi
+              <ArrowRight aria-hidden />
+            </Link>
+            <HumanHelpCard className="mt-3 lg:hidden" />
+          </div>
+        </Container>
       </section>
+
+      <CtaBanner />
     </>
   );
 }

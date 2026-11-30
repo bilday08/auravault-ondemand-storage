@@ -30,21 +30,24 @@ export default async function QrPage({ params }: PageProps<"/q/[code]">) {
   const isOwner = box.customer_id === user.id;
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-6">
-      <div className="mb-6 flex items-center justify-between">
+    <div className="mx-auto w-full max-w-[1128px] px-4 py-5 md:px-10 md:py-8">
+      <div className="mb-6 flex items-center justify-between gap-3">
         <Logo href={profile.role === "admin" ? "/admin" : "/app/kho"} />
         <Link href={profile.role === "admin" ? "/admin" : "/app/kho"} className={buttonVariants({ variant: "outline" })}>
           {profile.role === "admin" ? "Trang quản trị" : "Kho của tôi"}
         </Link>
       </div>
-      <h1 className="text-3xl font-extrabold">{box.label ?? box.code}</h1>
-      <p className="mb-4 text-muted-foreground">Kiểm tra seal và đối chiếu ảnh trước khi nhận thùng.</p>
+      <h1 className="text-[26px] leading-[34px] font-extrabold tracking-[-0.02em] md:text-[32px] md:leading-10">
+        {box.code}
+        {box.label ? ` – ${box.label}` : ""}
+      </h1>
+      <p className="mt-1 mb-4 text-base text-neutral-600 md:text-[17px]">Kiểm tra seal và đối chiếu ảnh trước khi nhận thùng.</p>
       {isOwner && (box.status === "returned" || box.status === "out_for_delivery") && (
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl bg-success-soft p-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-center gap-2 font-medium text-success">
-            <CheckCircle2 className="size-5" aria-hidden /> Seal còn nguyên, đồ đúng như ảnh?
+        <div className="mb-4 flex flex-col gap-3 rounded-[14px] bg-success-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-start gap-2.5 text-base font-semibold text-success-800">
+            <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden /> Seal còn nguyên, đồ đúng như ảnh?
           </p>
-          <ActionButton action={confirmBoxIntact.bind(null, box.id)} variant="default">
+          <ActionButton action={confirmBoxIntact.bind(null, box.id)} variant="default" size="lg">
             Xác nhận thùng nguyên vẹn
           </ActionButton>
         </div>

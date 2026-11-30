@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, PackageOpen } from "lucide-react";
+import { Truck, TriangleAlert } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { PageTitle } from "@/components/app/ui";
+import { TopBar } from "@/components/app/ui";
 import { BoxDetail } from "@/components/app/box-detail";
 import { requireUser } from "@/lib/auth";
 import { getPhotos, getZones } from "@/lib/queries";
@@ -26,20 +26,7 @@ export default async function BoxPage({ params }: PageProps<"/app/kho/[code]">) 
 
   return (
     <div>
-      <Link href="/app/kho" className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
-        <ArrowLeft className="size-4" aria-hidden /> Kho của tôi
-      </Link>
-      <PageTitle
-        title={box.label ?? box.code}
-        subtitle={`Thuộc đơn ${order?.code ?? ""} · ${box.kind === "furniture" ? "Nội thất" : `Thùng ${box.size}`}`}
-        actions={
-          box.status === "stored" && order ? (
-            <Link href={`/app/rut-do?order=${order.code}&box=${box.id}`} className={buttonVariants({ variant: "cta", size: "lg" })}>
-              <PackageOpen data-icon="inline-start" /> Rút thùng này
-            </Link>
-          ) : null
-        }
-      />
+      <TopBar title={box.code} subtitle={box.label ?? undefined} back="/app/kho" />
       <BoxDetail
         box={box}
         photos={photos}
@@ -47,6 +34,21 @@ export default async function BoxPage({ params }: PageProps<"/app/kho/[code]">) 
         events={(events ?? []) as { status: BoxStatus; note: string | null; created_at: string }[]}
         zone={zones.find((z) => z.id === box.zone_id)}
         qrUrl={`${origin}/q/${box.code}`}
+        orderCode={order?.code}
+        actions={
+          <>
+            {box.status === "stored" && order ? (
+              <Link href={`/app/rut-do?order=${order.code}&box=${box.id}`} className={buttonVariants({ variant: "outline", size: "lg", className: "w-full px-2.5" })}>
+                <Truck data-icon="inline-start" /> Rút thùng này
+              </Link>
+            ) : (
+              <span />
+            )}
+            <Link href="/app/ho-tro" className={buttonVariants({ variant: "ghost", size: "lg", className: "w-full px-2.5" })}>
+              <TriangleAlert data-icon="inline-start" /> Báo sự cố
+            </Link>
+          </>
+        }
       />
     </div>
   );

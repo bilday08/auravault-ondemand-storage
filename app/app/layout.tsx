@@ -11,7 +11,7 @@ export default async function CustomerLayout({ children }: { children: React.Rea
     .is("read_at", null);
 
   return (
-    <AppShell name={profile.full_name} unread={count ?? 0} isAdmin={profile.role === "admin"}>
+    <AppShell name={profile.full_name} phone={profile.phone} unread={count ?? 0} isAdmin={profile.role === "admin"}>
       <RealtimeListener userId={user.id} />
       {children}
     </AppShell>

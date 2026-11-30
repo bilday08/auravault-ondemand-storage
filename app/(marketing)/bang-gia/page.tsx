@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { SectionHeading } from "@/components/brand";
-import { Estimator } from "@/components/pricing/estimator";
-import { AddonPriceTable, PolicyCards, StoragePriceTable } from "@/components/pricing/price-tables";
-import { quoteFromParams } from "@/lib/pricing/params";
+import { BadgeCheck, RotateCcw, ShieldCheck } from "lucide-react";
+import { Chip, Container, PageHero } from "@/components/marketing/primitives";
+import { PricingExplorer } from "@/components/pricing/estimator";
+import { DEFAULT_QUOTE, quoteFromParams } from "@/lib/pricing/params";
 
 export const metadata: Metadata = {
   title: "Dịch vụ & Bảng giá",
@@ -10,42 +10,28 @@ export const metadata: Metadata = {
 };
 
 export default async function PricingPage({ searchParams }: PageProps<"/bang-gia">) {
-  const initial = quoteFromParams(await searchParams);
+  const sp = await searchParams;
+  const segment = sp.segment === "student" || sp.segment === "renovation" ? sp.segment : null;
+  // ?segment=… (từ thẻ gói trang chủ) mở đúng tab; đủ tham số báo giá thì khôi phục cấu hình.
+  const initial = (sp.plan ? quoteFromParams(sp) : null) ?? (segment ? DEFAULT_QUOTE[segment] : null);
   return (
-    <div className="pb-24 lg:pb-0">
-      <section className="bg-gradient-to-b from-secondary/70 to-transparent">
-        <div className="mx-auto max-w-6xl px-4 pt-12 pb-8">
-          <h1 className="text-4xl font-extrabold md:text-5xl">Dịch vụ & Bảng giá minh bạch</h1>
-          <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-            Tính theo thùng và theo thời gian thực dùng. Chọn thông tin bên dưới — hệ thống báo tổng tiền ngay lập tức, cam kết không phí ẩn.
-          </p>
-        </div>
-      </section>
-
-      <section id="uoc-tinh" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-8">
-        <SectionHeading title="Công cụ ước tính giá" description="Gói, số thùng, thời gian, đóng gói và vận chuyển — giá cập nhật theo từng lựa chọn." />
-        <div className="mt-6">
-          <Estimator initial={initial} />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl space-y-6 px-4 py-12">
-        <SectionHeading
-          title="Bảng giá lưu kho cơ bản"
-          description="Gói Sinh viên chuyển trọ tính theo tuần (tối thiểu 1 tuần). Gói Xây/Sửa nhà tính theo tháng, theo thể tích hoặc combo phòng."
-        />
-        <StoragePriceTable />
-      </section>
-
-      <section className="mx-auto max-w-6xl space-y-6 px-4 py-12">
-        <SectionHeading title="Dịch vụ gia tăng" description="Đóng gói & vận chuyển tận nơi — chọn trọn gói hoặc từng khâu." />
-        <AddonPriceTable />
-      </section>
-
-      <section className="mx-auto max-w-6xl space-y-6 px-4 py-12">
-        <SectionHeading title="Chính sách đặt cọc & ưu đãi" />
-        <PolicyCards />
-      </section>
-    </div>
+    <section className="pt-5 pb-16 md:pt-10 md:pb-24">
+      <Container>
+        <PageHero
+          crumb="Bảng giá"
+          title="Dịch vụ & Bảng giá"
+          description="Giá niêm yết công khai cho từng thùng, từng gói. Tính trước tổng chi phí – cam kết không phí ẩn, không phát sinh khi bốc xếp."
+        >
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap">
+            <Chip icon={BadgeCheck} tone="success">
+              Không phí ẩn
+            </Chip>
+            <Chip icon={RotateCcw}>Gia hạn không phạt</Chip>
+            <Chip icon={ShieldCheck}>Bảo hiểm theo gói</Chip>
+          </div>
+        </PageHero>
+        <PricingExplorer initial={initial} />
+      </Container>
+    </section>
   );
 }

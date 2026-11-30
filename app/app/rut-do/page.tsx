@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PackageOpen } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { EmptyState, PageTitle } from "@/components/app/ui";
+import { EmptyState, TopBar } from "@/components/app/ui";
 import { ReturnForm } from "@/components/app/return-form";
 import { requireUser } from "@/lib/auth";
-import { todayVN } from "@/lib/dates";
+import { formatDate, todayVN } from "@/lib/dates";
 import { getActiveOrders, getBoxes, getOrderByCode, getPhotos } from "@/lib/queries";
 import { signUrls } from "@/lib/storage";
 
@@ -21,13 +21,13 @@ export default async function ReturnPage({ searchParams }: PageProps<"/app/rut-d
   if (!order || order.status !== "stored") {
     return (
       <>
-        <PageTitle title="Rút đồ lẻ" />
+        <TopBar title="Rút đồ lẻ / Đặt giao lại" />
         <EmptyState
-          icon={<PackageOpen className="size-14" />}
+          icon={<PackageOpen strokeWidth={1.75} />}
           title="Chưa có thùng nào trong kho"
           body="Khi đồ đã nhập kho, bạn có thể rút riêng 1–2 thùng mà không cần lấy hết."
           action={
-            <Link href="/app/kho" className={buttonVariants({ size: "lg" })}>
+            <Link href="/app/kho" className={buttonVariants({ variant: "cta", size: "lg", className: "w-full" })}>
               Về Kho của tôi
             </Link>
           }
@@ -46,13 +46,13 @@ export default async function ReturnPage({ searchParams }: PageProps<"/app/rut-d
 
   return (
     <div>
-      <PageTitle
-        title={full ? "Lấy hết / giao trả toàn bộ" : "Rút đồ lẻ giữa chừng"}
-        subtitle={full ? `Đơn ${order.code} — xe chở đồ về địa chỉ bạn chọn.` : `Đơn ${order.code} — chọn thùng cần dùng gấp (sổ sách, giấy tờ, quần áo…).`}
+      <TopBar
+        title={full ? "Lấy hết / Giao trả toàn bộ" : "Rút đồ lẻ / Đặt giao lại"}
+        subtitle={`Đơn ${order.code} · ${new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date())}, ${formatDate(todayVN())}`}
       />
       <ReturnForm
         orderId={order.id}
-        boxes={boxes.map((b) => ({ id: b.id, code: b.code, label: b.label, thumb: thumb(b.id) }))}
+        boxes={boxes.map((b) => ({ id: b.id, code: b.code, label: b.label, seal: b.seal_no, fragile: b.fragile, thumb: thumb(b.id) }))}
         full={full}
         preselect={typeof sp.box === "string" ? sp.box : undefined}
         floors={order.floors}

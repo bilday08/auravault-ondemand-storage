@@ -1,15 +1,18 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Lock } from "lucide-react";
+import { CircleCheck, Info, Wine } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, PageTitle, BoxStatusBadge } from "@/components/app/ui";
+import { BoxThumb, Callout, Card, CardTitle, InfoRow, QrSvg, TopBar } from "@/components/app/ui";
 import { SignatureForm } from "@/components/app/signature-form";
 import { requireUser } from "@/lib/auth";
-import { formatDateTime } from "@/lib/dates";
-import { getBoxes, getDeliveries, getOrderByCode, getPhotos } from "@/lib/queries";
+import { formatDate, formatDateTime } from "@/lib/dates";
+import { formatVnd } from "@/lib/pricing/format";
+import { getBoxes, getDeliveries, getOrderByCode, getPayments, getPhotos } from "@/lib/queries";
+import { siteOrigin } from "@/lib/origin";
 import { signUrl, signUrls } from "@/lib/storage";
-import { DELIVERY_KIND_LABEL } from "@/lib/types";
+import type { Driver } from "@/lib/types";
+
+const sealNo = (s: string | null) => (s ? s.replace(/^SEAL\s*/i, "") : null);
 
 export default async function HandoverPage({ params, searchParams }: PageProps<"/app/don/[code]/ban-giao">) {
   const { code } = await params;
@@ -22,79 +25,149 @@ export default async function HandoverPage({ params, searchParams }: PageProps<"
   if (!d) notFound();
 
   const boxes = (await getBoxes(supabase, [order.id])).filter((b) => d.box_ids.includes(b.id));
-  const photos = await getPhotos(supabase, boxes.map((b) => b.id));
+  const [photos, payments, { data: sig }, { data: driver }] = await Promise.all([
+    getPhotos(supabase, boxes.map((b) => b.id)),
+    getPayments(supabase, [order.id]),
+    supabase.from("handover_signatures").select("*").eq("delivery_id", d.id).maybeSingle(),
+    d.driver_id ? supabase.from("drivers").select("*").eq("id", d.driver_id).single<Driver>() : Promise.resolve({ data: null as Driver | null }),
+  ]);
   const urls = await signUrls("box-photos", photos.map((p) => p.storage_path));
-  const { data: sig } = await supabase.from("handover_signatures").select("*").eq("delivery_id", d.id).maybeSingle();
   const sigUrl = sig ? await signUrl("signatures", sig.signature_path as string) : null;
+  const origin = await siteOrigin();
   const isPickup = d.kind === "pickup";
+  const seals = boxes.map((b) => sealNo(b.seal_no)).filter(Boolean).sort() as string[];
+  const sealRange = seals.length ? (seals.length > 1 ? `${seals[0]} – ${seals.at(-1)}` : seals[0]) : null;
+  const staffLine = driver ? `Nhân viên: ${driver.name} · ${driver.vehicle_plate}` : undefined;
+  const paid = payments.filter((p) => p.status === "paid");
+  const paidSum = paid.reduce((s, p) => s + p.amount, 0);
+  const pendingSum = payments.filter((p) => p.status === "pending").reduce((s, p) => s + p.amount, 0);
 
+  /* ---------- Biên nhận sau khi ký (design App-BienNhan-Mobile) ---------- */
+  if (sig) {
+    return (
+      <div className="mx-auto max-w-2xl">
+        <TopBar title={isPickup ? "Biên nhận bàn giao" : "Biên nhận giao trả"} subtitle={`Đơn ${order.code} · ${formatDate(sig.signed_at as string)}`} back={`/app/don/${order.code}`} />
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col items-center gap-2.5 pt-2 text-center">
+            <span className="grid size-[88px] place-items-center rounded-full bg-success-100 text-success-800">
+              <CircleCheck className="size-11" aria-hidden />
+            </span>
+            <h2 className="text-[26px] leading-tight font-extrabold">
+              {isPickup ? "Đã bàn giao" : "Đã nhận"} {boxes.length} thùng
+            </h2>
+            <p className="text-base text-neutral-600">
+              Biên nhận {d.code} · {formatDateTime(sig.signed_at as string)}
+            </p>
+          </div>
+          <Card>
+            <dl className="flex flex-col gap-2.5">
+              <InfoRow label="Khách hàng">{sig.signer_name as string}</InfoRow>
+              {driver && <InfoRow label="Nhân viên">{driver.name}</InfoRow>}
+              <InfoRow label="Số thùng">{boxes.length} thùng</InfoRow>
+              {sealRange && <InfoRow label="Số seal">{sealRange}</InfoRow>}
+              {paidSum > 0 && (
+                <InfoRow label="Đã thanh toán">
+                  {formatVnd(paidSum)}
+                  {paid[0]?.paid_at ? ` · ${formatDate(paid[0].paid_at)}` : ""}
+                </InfoRow>
+              )}
+              {pendingSum > 0 && <InfoRow label="Còn lại">{formatVnd(pendingSum)} · trả sau</InfoRow>}
+            </dl>
+          </Card>
+          <Card className="flex flex-col gap-3.5 p-3.5">
+            <CardTitle className="mb-0">Chữ ký</CardTitle>
+            <div className="relative grid h-[140px] place-items-center rounded-lg border-2 border-dashed border-primary-700 bg-white">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {sigUrl && <img src={sigUrl} alt={`Chữ ký của ${sig.signer_name}`} className="max-h-24 object-contain" />}
+              <span aria-hidden className="absolute right-5 bottom-9 left-5 border-b border-neutral-200" />
+              <span className="absolute bottom-2.5 left-5 text-sm text-neutral-600">
+                {sig.signer_name as string} · {formatDateTime(sig.signed_at as string)}
+              </span>
+            </div>
+          </Card>
+          <Callout tone="primary" icon={Info}>
+            {isPickup ? "Khi đồ lên kệ, bạn nhận thông báo “Đã nhập kho” kèm ảnh từng thùng." : "Quét QR trên thùng để kiểm tra seal. Cảm ơn bạn đã dùng Aura Vault!"}
+          </Callout>
+          {isPickup ? (
+            <Link href="/app/kho" className={buttonVariants({ variant: "cta", size: "lg", className: "w-full" })}>
+              Về Kho của tôi
+            </Link>
+          ) : (
+            <Link href={`/app/danh-gia?d=${d.id}`} className={buttonVariants({ variant: "cta", size: "lg", className: "w-full" })}>
+              Đánh giá dịch vụ
+            </Link>
+          )}
+          <Link href="/app/vi" className={buttonVariants({ variant: "outline", size: "lg", className: "w-full" })}>
+            Xem biên bản trong Ví
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- Ký bàn giao (design App-BanGiao-Mobile) ---------- */
   return (
     <div>
-      <Link href={`/app/don/${order.code}`} className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
-        <ArrowLeft className="size-4" aria-hidden /> Đơn {order.code}
-      </Link>
-      <PageTitle
-        title={isPickup ? "Biên bản bàn giao điện tử" : "Xác nhận nhận hàng"}
-        subtitle={`${DELIVERY_KIND_LABEL[d.kind]} · chuyến ${d.code} · ${boxes.length} thùng`}
-      />
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
-        <Card>
-          <h2 className="mb-3 text-lg font-bold">Danh sách thùng</h2>
-          <ul className="divide-y">
-            {boxes.map((b) => {
-              const p = photos.find((x) => x.box_id === b.id && x.stage === (isPickup ? "packing" : "shelf")) ?? photos.find((x) => x.box_id === b.id);
-              return (
-                <li key={b.id} className="flex items-center gap-3 py-3">
-                  <span className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
-                    {p && urls[p.storage_path] && <Image src={urls[p.storage_path]} alt="" fill sizes="64px" className="object-cover" unoptimized />}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{b.label ?? b.code}</span>
-                    <span className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                      {b.code}
+      <TopBar title={isPickup ? "Ký bàn giao điện tử" : "Ký nhận hàng"} subtitle={`Đơn ${order.code} · ${formatDate(d.scheduled_date)}`} back={`/app/don/${order.code}/theo-doi?d=${d.id}`} />
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:gap-6">
+        <div className="flex min-w-0 flex-col gap-4">
+          <Callout tone="info" icon={Info}>
+            {isPickup ? "Kiểm tra số thùng, ảnh và số seal trước khi ký. Biên bản được lưu trong Ví & Hợp đồng." : "Kiểm tra seal còn nguyên và đủ số thùng trước khi ký nhận."}
+          </Callout>
+          <Card className="flex flex-col gap-3.5 p-3.5">
+            <CardTitle className="mb-0" aside={sealRange ? <span className="text-right text-[15px] text-neutral-600">Seal {sealRange}</span> : undefined}>
+              {boxes.length} thùng {isPickup ? "bàn giao" : "giao trả"}
+            </CardTitle>
+            <ul className="flex flex-col gap-2">
+              {boxes.map((b) => {
+                const p = photos.find((x) => x.box_id === b.id && x.stage === (isPickup ? "packing" : "shelf")) ?? photos.find((x) => x.box_id === b.id);
+                return (
+                  <li key={b.id} className="flex min-h-16 items-center gap-2.5 rounded-[14px] border-2 border-neutral-200 bg-white px-3 py-2.5">
+                    <BoxThumb url={p ? urls[p.storage_path] : undefined} alt="" className="size-12 rounded-[10px] [&_span]:text-[10px] [&_svg]:size-4" />
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="text-sm font-bold text-neutral-600">
+                        {b.code}
+                        {b.seal_no ? ` · SEAL ${sealNo(b.seal_no)}` : ""}
+                      </span>
+                      <span className="flex flex-wrap items-center gap-1.5 text-base font-extrabold">
+                        {b.label ?? "Thùng"}
+                        {b.fragile && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-danger-100 px-2 py-0.5 text-sm font-bold text-danger-800">
+                            <Wine className="size-3.5" aria-hidden /> Dễ vỡ
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 flex-col items-end gap-1">
+                      <QrSvg value={`${origin}/q/${b.code}`} size={36} />
                       {b.seal_no && (
-                        <span className="inline-flex items-center gap-1">
-                          <Lock className="size-3.5" aria-hidden /> {b.seal_no}
+                        <span className="inline-flex items-center gap-1 text-sm font-extrabold whitespace-nowrap text-success-800">
+                          <CircleCheck className="size-3.5" aria-hidden /> Đã kiểm
                         </span>
                       )}
                     </span>
-                  </span>
-                  <BoxStatusBadge status={b.status} />
-                </li>
-              );
-            })}
-          </ul>
-        </Card>
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
+        </div>
 
-        <Card className="h-fit lg:sticky lg:top-8">
-          {sig ? (
-            <div className="space-y-3">
-              <p className="flex items-center gap-2 text-lg font-bold text-success">
-                <CheckCircle2 className="size-6" aria-hidden /> Đã ký {isPickup ? "bàn giao" : "nhận hàng"}
-              </p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {sigUrl && <img src={sigUrl} alt={`Chữ ký của ${sig.signer_name}`} className="w-full rounded-xl border bg-white" />}
-              <p className="text-[15px]">
-                Người ký: <strong>{sig.signer_name as string}</strong> · {formatDateTime(sig.signed_at as string)}
-              </p>
-              <p className="text-sm text-muted-foreground">Biên bản được lưu trong mục Ví & Hợp đồng.</p>
-              <Link href={isPickup ? "/app/kho" : `/app/danh-gia?d=${d.id}`} className={buttonVariants({ size: "lg", className: "w-full" })}>
-                {isPickup ? "Về Kho của tôi" : "Đánh giá dịch vụ"}
-              </Link>
-            </div>
-          ) : d.status === "en_route" || d.status === "arrived" ? (
-            <>
-              <p className="mb-4 text-[15px] text-muted-foreground">
-                {isPickup
-                  ? "Kiểm tra số thùng, seal và ảnh hiện trạng. Ký xác nhận để Aura Vault chịu trách nhiệm bảo quản từ thời điểm này."
-                  : "Kiểm tra seal còn nguyên và đủ số thùng trước khi ký nhận."}
-              </p>
-              <SignatureForm deliveryId={d.id} defaultName={profile.full_name} confirmLabel={isPickup ? "Xác nhận bàn giao" : "Xác nhận đã nhận đủ"} />
-            </>
+        <div className="lg:sticky lg:top-8">
+          {d.status === "en_route" || d.status === "arrived" ? (
+            <SignatureForm
+              deliveryId={d.id}
+              defaultName={profile.full_name}
+              confirmLabel={isPickup ? "Xác nhận bàn giao" : "Xác nhận đã nhận đủ"}
+              confirmText={
+                isPickup ? `Tôi xác nhận đã bàn giao ${boxes.length} thùng đúng như danh sách và ảnh trên` : `Tôi xác nhận đã nhận đủ ${boxes.length} thùng, seal còn nguyên`
+              }
+              staffLine={staffLine}
+            />
           ) : (
-            <p className="text-muted-foreground">Bạn có thể ký khi nhân viên đến nơi (trạng thái “Đang đến” hoặc “Đã đến”).</p>
+            <Card className="text-base text-neutral-600">Bạn có thể ký khi nhân viên đến nơi (trạng thái “Đang đến” hoặc “Đã đến”).</Card>
           )}
-        </Card>
+        </div>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ export const SITE = {
   zaloUrl: process.env.NEXT_PUBLIC_ZALO_URL || "https://zalo.me/0900000000",
   hotline: process.env.NEXT_PUBLIC_HOTLINE || "1900 xxxx",
   address: "[Địa chỉ kho], TP. Hồ Chí Minh",
-  email: "[email liên hệ]",
+  email: "[Email liên hệ]",
 };
 
 export const NAV = [
@@ -19,7 +19,7 @@ export const NAV = [
 export const COMMITMENTS = [
   { value: "≥ 99%", label: "Thùng trả về nguyên vẹn" },
   { value: "≤ 24 giờ", label: "Giao lại kể từ lúc đặt" },
-  { value: "50 triệu", label: "Bảo hiểm tối đa theo gói" },
+  { value: "Đến 50 triệu", label: "Bảo hiểm theo gói" },
   { value: "24/7", label: "Camera & kho chống ẩm" },
 ];
 

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BellRing, FileSignature, FileText, ReceiptText, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Clock, Eye, FileText, Lock, PenLine, ReceiptText, ShieldCheck } from "lucide-react";
 import { ActionButton } from "@/components/app/action-button";
-import { Card, EmptyState, OrderStatusBadge, PageTitle } from "@/components/app/ui";
+import { Card, CardTitle, EmptyState, InfoRow, PageTitle } from "@/components/app/ui";
 import { payPayment, requestInvoice } from "@/app/actions/customer";
 import { requireUser } from "@/lib/auth";
-import { daysBetween, formatDate, formatDateTime, todayVN } from "@/lib/dates";
+import { daysBetween, formatDate, todayVN } from "@/lib/dates";
 import { formatVnd } from "@/lib/pricing/format";
 import { STORAGE_PLANS, UNIT_LABEL, type PlanCode } from "@/lib/pricing/config";
 import { getPayments } from "@/lib/queries";
-import { signUrls } from "@/lib/storage";
 import type { Order } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Ví & Hợp đồng" };
+
+const METHOD_LABEL: Record<string, string> = { qr: "QR chuyển khoản", wallet: "Ví điện tử", cash: "Tiền mặt" };
 
 export default async function WalletPage() {
   const { user, supabase } = await requireUser("/app/vi");
@@ -22,146 +23,185 @@ export default async function WalletPage() {
     return (
       <>
         <PageTitle title="Ví & Hợp đồng" />
-        <EmptyState title="Chưa có hợp đồng nào" body="Hợp đồng điện tử, biên bản bàn giao và lịch thanh toán sẽ hiện ở đây sau khi bạn đặt dịch vụ." />
+        <EmptyState
+          icon={<FileText strokeWidth={1.75} />}
+          title="Chưa có hợp đồng nào"
+          body="Hợp đồng điện tử, biên bản bàn giao và lịch thanh toán sẽ hiện ở đây sau khi bạn đặt dịch vụ."
+        />
       </>
     );
   }
-  const payments = await getPayments(supabase, list.map((o) => o.id));
-  const { data: sigs } = await supabase
-    .from("handover_signatures")
-    .select("id, order_id, signer_name, signature_path, signed_at")
-    .in("order_id", list.map((o) => o.id))
-    .order("signed_at");
-  const sigUrls = await signUrls("signatures", (sigs ?? []).map((s) => s.signature_path as string));
+  const ids = list.map((o) => o.id);
+  const [payments, { data: sigs }, { data: boxRows }] = await Promise.all([
+    getPayments(supabase, ids),
+    supabase.from("handover_signatures").select("id, order_id, delivery_id, signer_name, signed_at").in("order_id", ids).order("signed_at"),
+    supabase.from("boxes").select("order_id, status").in("order_id", ids),
+  ]);
+  const { data: sigDeliveries } = await supabase
+    .from("deliveries")
+    .select("id, kind, box_ids")
+    .in("id", (sigs ?? []).map((s) => s.delivery_id as string).filter(Boolean));
   const pending = payments.filter((p) => p.status === "pending").sort((a, b) => (a.due_date ?? "").localeCompare(b.due_date ?? ""));
-  const nextDue = pending[0];
+  const nextDue = pending.find((p) => p.kind !== "final") ?? pending[0];
+  const nextOrder = nextDue ? list.find((o) => o.id === nextDue.order_id) : undefined;
+  const finalPay = nextOrder ? pending.find((p) => p.order_id === nextOrder.id && p.kind === "final") : undefined;
   const today = todayVN();
+  const daysLeft = nextDue?.due_date ? daysBetween(today, nextDue.due_date) : null;
+  const storedOf = (orderId: string) => (boxRows ?? []).filter((b) => b.order_id === orderId && b.status === "stored").length;
 
   return (
-    <div className="space-y-6">
-      <PageTitle title="Ví & Hợp đồng" subtitle="Hợp đồng điện tử, biên bản bàn giao, bảo hiểm và lịch thanh toán." />
+    <div className="flex flex-col gap-4">
+      <PageTitle title="Ví & Hợp đồng" subtitle={<span className="hidden md:inline">Hợp đồng điện tử, biên bản bàn giao, bảo hiểm và lịch thanh toán.</span>} />
 
-      {nextDue && (
-        <Card className="flex flex-col gap-3 border-cta/40 bg-accent/40 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <BellRing className="size-8 shrink-0 text-warning" aria-hidden />
-            <div>
-              <p className="font-semibold">Kỳ thanh toán sắp tới: {nextDue.label}</p>
-              <p className="text-[15px] text-muted-foreground">
-                {formatVnd(nextDue.amount)} · hạn {formatDate(nextDue.due_date)}
-                {nextDue.due_date && daysBetween(today, nextDue.due_date) >= 0 ? ` (còn ${daysBetween(today, nextDue.due_date)} ngày)` : ""}
-              </p>
-            </div>
+      {nextDue && nextOrder && (
+        <section className="flex flex-col gap-3 rounded-[20px] border-2 border-accent-300 bg-accent-50 p-4 md:max-w-2xl">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="text-[19px] leading-snug font-extrabold">Kỳ thanh toán sắp tới</h2>
+            {daysLeft !== null && (
+              <span className="inline-flex shrink-0 items-center gap-1 text-[15px] font-bold text-warning-800">
+                <Clock className="size-4" aria-hidden /> {daysLeft >= 0 ? `Còn ${daysLeft} ngày` : `Quá ${-daysLeft} ngày`}
+              </span>
+            )}
           </div>
+          <p className="text-base">
+            {nextDue.due_date ? (
+              <>
+                Hạn <b>{formatDate(nextDue.due_date)}</b>
+              </>
+            ) : (
+              "Thanh toán khi nhận lại đồ"
+            )}
+            {storedOf(nextOrder.id) ? ` · ${storedOf(nextOrder.id)} thùng đang gửi` : ""}
+          </p>
+          <dl className="flex flex-col gap-2">
+            <InfoRow label={nextDue.label}>{formatVnd(nextDue.amount)}</InfoRow>
+            {finalPay && finalPay.id !== nextDue.id && (
+              <InfoRow label={`Hoặc lấy hết: ${finalPay.label.toLowerCase()}`}>{formatVnd(finalPay.amount)} · trả sau nghiệm thu</InfoRow>
+            )}
+          </dl>
           {nextDue.kind !== "final" && (
-            <ActionButton action={payPayment.bind(null, nextDue.id)} variant="cta">
-              Thanh toán ngay
+            <ActionButton action={payPayment.bind(null, nextDue.id)} variant="cta" size="lg" className="w-full">
+              <Lock data-icon="inline-start" /> Thanh toán – {formatVnd(nextDue.amount)}
             </ActionButton>
           )}
-        </Card>
+        </section>
       )}
 
       {list.map((o) => {
         const plan = STORAGE_PLANS[o.plan_code as PlanCode];
         const ps = payments.filter((p) => p.order_id === o.id);
         const os = (sigs ?? []).filter((s) => s.order_id === o.id);
+        const stored = storedOf(o.id);
         return (
-          <section key={o.id} className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-bold">Đơn {o.code}</h2>
-              <OrderStatusBadge status={o.status} />
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
+          <div key={o.id} className="grid gap-4 lg:grid-cols-2 lg:items-start">
+            <div className="flex flex-col gap-4">
               <Card>
-                <FileText className="size-6 text-primary" aria-hidden />
-                <h3 className="mt-2 font-bold">Hợp đồng điện tử</h3>
-                <p className="mt-1 text-[15px] text-muted-foreground">
-                  {plan?.name} · {o.box_count} thùng · {o.duration_qty} {UNIT_LABEL[o.duration_unit]}
-                  <br />
-                  Ký ngày {formatDate(o.created_at.slice(0, 10))} · tổng {formatVnd(o.total)}
-                </p>
-                <Link href={`/app/don/${o.code}`} className="mt-2 inline-block text-sm font-semibold text-primary underline">
-                  Xem chi tiết đơn
-                </Link>
+                <CardTitle>Hợp đồng & biên bản{list.length > 1 ? ` · ${o.code}` : ""}</CardTitle>
+                <ul className="divide-y divide-neutral-200 border-t border-neutral-200">
+                  <DocRow
+                    icon={FileText}
+                    title={`Hợp đồng lưu kho ${o.code}`}
+                    meta={`${plan?.name.replace(/^Gói /, "") ?? o.plan_code} × ${o.box_count} · ${o.duration_qty} ${UNIT_LABEL[o.duration_unit]} · ký ${formatDate(o.created_at)}`}
+                    href={`/app/don/${o.code}`}
+                  />
+                  {os.map((s) => {
+                    const dv = (sigDeliveries ?? []).find((x) => x.id === s.delivery_id);
+                    const n = (dv?.box_ids as string[] | undefined)?.length;
+                    return (
+                      <DocRow
+                        key={s.id as string}
+                        icon={PenLine}
+                        title={dv?.kind === "pickup" || !dv ? `Biên bản nhận đồ${n ? ` – ${n} thùng` : ""}` : `Biên bản giao lại${n ? ` – ${n} thùng` : ""}`}
+                        meta={`${formatDate(s.signed_at as string)} · ${s.signer_name as string} · đã ký điện tử`}
+                        href={s.delivery_id ? `/app/don/${o.code}/ban-giao?d=${s.delivery_id}` : `/app/don/${o.code}`}
+                      />
+                    );
+                  })}
+                  {!os.length && <li className="py-3 text-[15px] text-neutral-600">Biên bản bàn giao sẽ có sau khi bạn ký lúc lấy đồ.</li>}
+                </ul>
               </Card>
+
               <Card>
-                <FileSignature className="size-6 text-primary" aria-hidden />
-                <h3 className="mt-2 font-bold">Biên bản bàn giao</h3>
-                {os.length ? (
-                  <ul className="mt-2 space-y-2">
-                    {os.map((s) => (
-                      <li key={s.id as string} className="text-[15px]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {sigUrls[s.signature_path as string] && <img src={sigUrls[s.signature_path as string]} alt="Chữ ký" className="mb-1 h-12 rounded border bg-white" />}
-                        {s.signer_name as string} · {formatDateTime(s.signed_at as string)}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-1 text-[15px] text-muted-foreground">Sẽ có sau khi bạn ký bàn giao lúc lấy đồ.</p>
-                )}
-              </Card>
-              <Card>
-                <ShieldCheck className="size-6 text-primary" aria-hidden />
-                <h3 className="mt-2 font-bold">Bảo hiểm đi kèm</h3>
-                <p className="mt-1 text-[15px] text-muted-foreground">
-                  {plan?.isPackage ? `${formatVnd(plan.insuredValue)} cho cả gói` : "2.000.000đ / thùng"} · quy tắc bồi thường công khai.
-                </p>
-                <Link href="/an-toan" className="mt-2 inline-block text-sm font-semibold text-primary underline">
-                  Xem chính sách
+                <CardTitle>Gói bảo hiểm đi kèm</CardTitle>
+                <div className="flex items-start gap-3">
+                  <ShieldCheck className="mt-0.5 size-7 shrink-0 text-primary-700" aria-hidden strokeWidth={1.75} />
+                  <div>
+                    <p className="text-[17px] font-extrabold">
+                      Bảo hiểm {plan?.isPackage ? `${formatVnd(plan.insuredValue)}/gói` : `cơ bản ${formatVnd(plan?.insuredValue ?? 0)}/thùng`}
+                    </p>
+                    <p className="text-[15px] text-neutral-600">Áp dụng cho {stored || o.box_count} thùng {stored ? "đang gửi" : "trong đơn"}</p>
+                  </div>
+                </div>
+                <Link href="/an-toan" className="mt-3 inline-flex min-h-11 items-center gap-1 text-base font-bold text-primary-700 underline underline-offset-4">
+                  Xem quy tắc bồi thường <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </Card>
             </div>
-            <Card className="overflow-x-auto p-0">
-              <table className="w-full min-w-[640px] text-left text-[15px]">
-                <caption className="sr-only">Lịch sử thanh toán đơn {o.code}</caption>
-                <thead className="bg-muted text-sm">
-                  <tr>
-                    <th className="p-3">Khoản</th>
-                    <th className="p-3">Hạn</th>
-                    <th className="p-3 text-right">Số tiền</th>
-                    <th className="p-3">Trạng thái</th>
-                    <th className="p-3"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {ps.map((p) => (
-                    <tr key={p.id} className="border-t">
-                      <td className="p-3">{p.label}</td>
-                      <td className="p-3">{formatDate(p.due_date)}</td>
-                      <td className="p-3 text-right font-semibold tabular-nums">{formatVnd(p.amount)}</td>
-                      <td className="p-3">
-                        {p.status === "paid" ? (
-                          <span className="font-semibold text-success">Đã trả {p.paid_at ? formatDate(p.paid_at.slice(0, 10)) : ""}</span>
-                        ) : p.kind === "final" ? (
-                          <span className="text-muted-foreground">Trả sau nghiệm thu</span>
+
+            <Card>
+              <CardTitle>Lịch sử thanh toán</CardTitle>
+              <ul className="divide-y divide-neutral-200 border-t border-neutral-200">
+                {[...ps].reverse().map((p) => (
+                  <li key={p.id} className="flex flex-col gap-1.5 py-3.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-[17px] leading-snug font-bold">{p.label}</p>
+                      <p className="shrink-0 text-[17px] font-extrabold tabular-nums">{formatVnd(p.amount)}</p>
+                    </div>
+                    <p className="text-[15px] text-neutral-600">
+                      {p.status === "paid"
+                        ? `${p.paid_at ? formatDate(p.paid_at) : ""}${p.method ? ` · ${METHOD_LABEL[p.method] ?? p.method}` : ""}`
+                        : p.kind === "final"
+                          ? "Trả sau khi nhận lại đồ & nghiệm thu"
+                          : `Hạn ${formatDate(p.due_date)}`}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {p.status === "paid" ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-success-100 px-2.5 py-0.5 text-sm font-bold text-success-800">
+                          <Check className="size-3.5" aria-hidden strokeWidth={3} /> Đã thanh toán
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-warning-100 px-2.5 py-0.5 text-sm font-bold text-warning-800">
+                          <Clock className="size-3.5" aria-hidden /> {p.kind === "final" ? "Trả sau" : "Chờ thanh toán"}
+                        </span>
+                      )}
+                      {p.status === "pending" && p.kind !== "final" && (
+                        <ActionButton action={payPayment.bind(null, p.id)} size="sm" variant="cta" className="ml-auto">
+                          Thanh toán
+                        </ActionButton>
+                      )}
+                      {p.status === "paid" &&
+                        (p.invoice_requested ? (
+                          <span className="ml-auto text-sm text-neutral-600">Đã yêu cầu hóa đơn</span>
                         ) : (
-                          <span className="font-semibold text-warning">Chờ thanh toán</span>
-                        )}
-                      </td>
-                      <td className="p-3 text-right">
-                        {p.status === "pending" && p.kind !== "final" ? (
-                          <ActionButton action={payPayment.bind(null, p.id)} size="sm" variant="cta">
-                            Thanh toán
+                          <ActionButton action={requestInvoice.bind(null, p.id)} size="sm" variant="outline" className="ml-auto">
+                            <ReceiptText data-icon="inline-start" /> Xuất hóa đơn
                           </ActionButton>
-                        ) : p.status === "paid" ? (
-                          p.invoice_requested ? (
-                            <span className="text-sm text-muted-foreground">Đã yêu cầu hóa đơn</span>
-                          ) : (
-                            <ActionButton action={requestInvoice.bind(null, p.id)} size="sm" variant="outline">
-                              <ReceiptText data-icon="inline-start" /> Xuất hóa đơn
-                            </ActionButton>
-                          )
-                        ) : null}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                        ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </Card>
-          </section>
+          </div>
         );
       })}
     </div>
+  );
+}
+
+function DocRow({ icon: Icon, title, meta, href }: { icon: typeof FileText; title: string; meta: string; href: string }) {
+  return (
+    <li className="flex items-center gap-3 py-3.5">
+      <span className="grid size-11 shrink-0 place-items-center rounded-md bg-primary-50 text-primary-700">
+        <Icon className="size-5" aria-hidden strokeWidth={1.75} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-base leading-snug font-bold">{title}</p>
+        <p className="text-sm text-neutral-600">{meta}</p>
+      </div>
+      <Link href={href} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-2 text-base font-bold text-primary-700 hover:bg-primary-50">
+        <Eye className="size-5" aria-hidden /> Xem
+      </Link>
+    </li>
   );
 }
