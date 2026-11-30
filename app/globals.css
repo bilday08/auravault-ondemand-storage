@@ -8,8 +8,19 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-sans);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-zalo: var(--zalo);
+  --color-zalo-foreground: var(--zalo-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-danger-soft: var(--danger-soft);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,38 +60,50 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Aura Vault — token tạm theo prompt Claude Design; cập nhật khi design được duyệt */
+  --background: #fbf8f3;
+  --foreground: #1c2a2a;
+  --card: #ffffff;
+  --card-foreground: #1c2a2a;
+  --popover: #ffffff;
+  --popover-foreground: #1c2a2a;
+  --primary: #0f5e5b;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f0ef;
+  --secondary-foreground: #0b4744;
+  --muted: #f3eee6;
+  --muted-foreground: #5b6663;
+  --accent: #fef3c7;
+  --accent-foreground: #78350f;
+  --destructive: #c2410c;
+  --border: #e6dfd3;
+  --input: #d9d1c3;
+  --ring: #0f5e5b;
+  --cta: #f59e0b;
+  --cta-foreground: #1f1300;
+  --zalo: #0068ff;
+  --zalo-foreground: #ffffff;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --info: #1d4ed8;
+  --info-soft: #dbeafe;
+  --danger-soft: #ffedd5;
+  --chart-1: #0f5e5b;
+  --chart-2: #f59e0b;
+  --chart-3: #1d4ed8;
+  --chart-4: #15803d;
+  --chart-5: #b45309;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1c2a2a;
+  --sidebar-primary: #0f5e5b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6f0ef;
+  --sidebar-accent-foreground: #0b4744;
+  --sidebar-border: #e6dfd3;
+  --sidebar-ring: #0f5e5b;
 }
 
 .dark {
@@ -126,5 +149,9 @@
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight text-balance;
   }
 }

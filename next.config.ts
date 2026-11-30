@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Tắt Cache Components: app chủ yếu là trang động theo phiên đăng nhập (Supabase),
+  // render động cổ điển đơn giản và ít bẫy hơn cho prototype.
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
