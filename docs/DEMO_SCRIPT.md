@@ -23,7 +23,7 @@
 | 3b | **Ký bàn giao** bằng ngón tay → Xác nhận | | Biên bản lưu trong **Ví & Hợp đồng** |
 | 4 | | Tải "Ảnh trên kệ", gán khu kho → **Xác nhận nhập kho** | Khách nhận toast realtime **"Đã nhập kho 8 thùng"** kèm ảnh; Kho của tôi hiện ảnh từng thùng + độ ẩm |
 | 5 | (Dùng đơn mẫu đã gửi 3 tuần) Kho của tôi → thùng "Sách vở 1" → **Rút thùng này** → giao trong 24h (45.000đ) hoặc hỏa tốc (hiện chênh lệch) | Chuyến "Rút đồ lẻ" xuất hiện → gán tài xế → Xuất phát → Đã đến | Khách theo dõi xe |
-| 6 | Mở camera quét **QR trên thùng** (hoặc `/q/AV-BX-00003`) → **Xác nhận thùng nguyên vẹn** → ký nhận → **Đánh giá** 5 sao | | Lịch sử thùng ghi "Khách quét QR, xác nhận seal nguyên vẹn" |
+| 6 | Mở camera quét **QR trên thùng** (hoặc mở link `/q/<mã thùng>` — mã in trên thẻ thùng, vd. thùng "Sách vở 1") → **Xác nhận thùng nguyên vẹn** → ký nhận → **Đánh giá** 5 sao | | Lịch sử thùng ghi "Khách quét QR, xác nhận seal nguyên vẹn" |
 | 7 | Kho của tôi → **Gia hạn / Dời lịch** → +1 tháng (giá cũ 880.000đ, không phạt) hoặc **Lấy hết / giao trả** | `/admin/kho` → **Nhắc mùa cao điểm (Tết)** | Thông báo "Còn N ngày là hết hạn" xuất hiện khi còn ≤ 3 ngày; nhắc Tết đến tất cả khách |
 
 ## Điểm nhấn khi thuyết trình (nối với insight)
