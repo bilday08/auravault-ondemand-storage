@@ -381,11 +381,11 @@ async function OrderVault({
 
 function BoxGrid({ boxes, thumbs, urls, origin }: { boxes: Box[]; thumbs: Map<string, string>; urls: Record<string, string>; origin: string }) {
   return (
-    <ul className="grid gap-2.5 xl:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-2.5 xl:grid-cols-2">
       {boxes.map((b) => {
         const url = thumbs.get(b.id) ? urls[thumbs.get(b.id)!] : undefined;
         return (
-          <li key={b.id}>
+          <li key={b.id} className="min-w-0">
             <Link
               href={`/app/kho/${b.code}`}
               className="flex min-h-24 items-center gap-3 rounded-lg border border-neutral-200 bg-white py-2.5 pr-3 pl-2.5 text-foreground transition-colors hover:border-primary-300"
