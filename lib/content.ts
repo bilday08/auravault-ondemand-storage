@@ -253,8 +253,9 @@ export const TESTIMONIALS = [
     context: "Quận 7 · Sửa bếp và phòng khách, gửi gói Căn hộ",
     quote: "Chú không rành điện thoại, nhắn Zalo là có người gọi lại hướng dẫn từng bước. Giấy tờ nhà được để thùng riêng, niêm phong kỹ.",
     rating: 5,
-    photo: "Ảnh bàn giao: thùng giấy tờ niêm phong seal riêng",
+    photo: "Ảnh bàn giao: nhân viên hướng dẫn chú Tư dùng điện thoại, thùng giấy tờ nhà niêm phong riêng",
     art: art("t-tu"),
+    image: { src: "/images/danh-gia/chu-tu.jpg", position: "50% 30%" },
   },
   {
     segment: "student" as const,
@@ -262,8 +263,9 @@ export const TESTIMONIALS = [
     context: "Thủ Đức · Sinh viên chuyển trọ gần trường, gửi 3 tuần",
     quote: "Cần lấy gấp thùng giấy tờ giữa chừng, đặt rút đồ lẻ buổi sáng thì chiều đã có người giao tới.",
     rating: 4,
-    photo: "Ảnh bàn giao: giao lại 1 thùng tài liệu tại nhà",
+    photo: "Ảnh bàn giao: nhân viên giao lại 1 thùng giấy tờ cho Minh tại phòng trọ",
     art: art("t-minh"),
+    image: { src: "/images/danh-gia/minh.jpg", position: "50% 25%" },
   },
   {
     segment: "student" as const,
@@ -271,8 +273,9 @@ export const TESTIMONIALS = [
     context: "Gò Vấp · Sinh viên về quê nghỉ hè, gửi 6 tuần",
     quote: "Cả dãy trọ đặt chung 16 thùng nên được giảm phí vận chuyển. Tụi mình tự gói trước, nhân viên tới quét QR là xong.",
     rating: 5,
-    photo: "Ảnh bàn giao: nhóm sinh viên bàn giao thùng tại dãy trọ",
+    photo: "Ảnh bàn giao: nhân viên quét mã QR các thùng của nhóm Thảo tại dãy trọ",
     art: art("t-thao"),
+    image: { src: "/images/danh-gia/thao.jpg", position: "88% 35%" },
   },
 ];
 
