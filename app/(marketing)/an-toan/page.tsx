@@ -63,7 +63,7 @@ export default function SafetyPage() {
               </Link>
             </div>
           </PageHero>
-          <WarehouseVideo address={SITE.address.replace(", TP. Hồ Chí Minh", ", TP.HCM")} />
+          <WarehouseVideo address={SITE.address} />
         </Container>
       </section>
 
