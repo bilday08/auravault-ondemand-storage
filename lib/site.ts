@@ -4,7 +4,7 @@ export const SITE = {
   vision: "Biến việc cất giữ đồ đạc thành dịch vụ tin cậy, nhìn thấy được và không tốn công",
   zaloUrl: process.env.NEXT_PUBLIC_ZALO_URL || "https://zalo.me/0900000000",
   hotline: "1900 0000",
-  address: "TP.HCM",
+  address: "TP. Hồ Chí Minh",
   email: "auravault.hcm@gmail.com",
 };
 
