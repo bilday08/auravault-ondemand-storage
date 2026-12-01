@@ -2,6 +2,10 @@
 
 import { ADDONS } from "@/lib/pricing/config";
 import { formatVnd } from "@/lib/pricing/format";
+import type { ArtKey } from "@/components/illustrations";
+
+/** Khóa hình minh hoạ (kiểm tra kiểu với danh mục trong components/illustrations). */
+const art = <K extends ArtKey>(k: K) => k;
 
 const POOLED = formatVnd(ADDONS.pooledPerBoxPerLeg);
 const PARTIAL = formatVnd(ADDONS.partialReturn);
@@ -12,6 +16,7 @@ export const HOW_IT_WORKS = [
     body: "Chọn số thùng, thời gian gửi, khung giờ lấy đồ trên web, app hoặc qua Zalo. Giá hiện ngay.",
     detail: "Chọn số thùng, thời gian gửi và khung giờ lấy đồ trên web, app hoặc nhắn Zalo. Giá và tổng chi phí hiện ngay.",
     photo: "Minh họa: chọn số thùng và ngày lấy trên điện thoại",
+    art: art("step-booking"),
     tags: ["Web · App · Zalo", "Giá hiện ngay"],
   },
   {
@@ -19,6 +24,7 @@ export const HOW_IT_WORKS = [
     body: "Nhân viên mang thùng chuẩn, màng PE, xốp nổ đến tận nơi; dán seal và mã QR cho từng thùng.",
     detail: "Nhân viên mang thùng chuẩn, màng PE, xốp nổ đến tận nơi; khóa seal, dán mã QR và chụp ảnh từng kiện.",
     photo: "Minh họa: nhân viên bọc lót nội thất, dán seal tại nhà",
+    art: art("step-packing"),
     tags: ["Seal + mã QR", "Ký biên bản điện tử"],
   },
   {
@@ -26,6 +32,7 @@ export const HOW_IT_WORKS = [
     body: "Thùng cất trong kho kiểm soát độ ẩm. Xem ảnh từng thùng, danh sách đồ và độ ẩm kho bất cứ lúc nào.",
     detail: "Thùng cất trên kệ trong kho kiểm soát độ ẩm, camera 24/7. Mở app là thấy ảnh, vị trí kệ, độ ẩm kho.",
     photo: "Minh họa: màn hình Kho của tôi với ảnh từng thùng",
+    art: art("step-app"),
     tags: ["Kho chống ẩm", "Camera 24/7"],
   },
   {
@@ -33,6 +40,7 @@ export const HOW_IT_WORKS = [
     body: "Đặt giao lại từng thùng hoặc lấy hết, kiểm tra seal rồi mới trả phí chiều về.",
     detail: "Đặt giao lại từng thùng hoặc lấy hết. Kiểm tra seal nguyên vẹn rồi mới thanh toán phần còn lại.",
     photo: "Minh họa: giao thùng về nhà, khách kiểm tra seal",
+    art: art("step-delivery"),
     tags: ["Giao lại ≤ 24 giờ"],
     highlight: "Dời lịch nếu công trình trễ",
   },
@@ -52,6 +60,7 @@ export const SEGMENTS = [
     ],
     fromLabel: "Gói Căn hộ từ",
     photo: "Ảnh phòng khách đang sửa, đồ đã được bọc lót",
+    art: art("seg-renovation"),
   },
   {
     key: "student" as const,
@@ -66,6 +75,7 @@ export const SEGMENTS = [
     ],
     fromLabel: "Chỉ từ",
     photo: "Ảnh sinh viên bàn giao 5 thùng tại phòng trọ",
+    art: art("seg-student"),
   },
 ];
 
@@ -77,14 +87,15 @@ export const VAULT_FEATURES = [
 ];
 
 export const SAFETY_FEATURES = [
-  { title: "Kệ cao, khô ráo", body: "Thùng đặt trên kệ, không chạm sàn, tránh ẩm và va đập.", photo: "Ảnh kệ kho cao, thùng không chạm sàn" },
+  { title: "Kệ cao, khô ráo", body: "Thùng đặt trên kệ, không chạm sàn, tránh ẩm và va đập.", photo: "Ảnh kệ kho cao, thùng không chạm sàn", art: art("safe-shelves") },
   {
     title: "Kiểm soát độ ẩm",
     body: "Cảm biến độ ẩm từng khu; khu máy lạnh chống ẩm riêng cho giấy tờ và gói Sửa nhà Phố.",
     photo: "Ảnh khu kho máy lạnh chống ẩm",
+    art: art("safe-humidity"),
   },
-  { title: "Camera 24/7", body: "Giám sát liên tục toàn bộ khu kho và lối ra vào.", photo: "Ảnh màn hình camera giám sát kho" },
-  { title: "Hệ thống PCCC", body: "Đầu báo khói, bình chữa cháy và lối thoát hiểm trong khu kho.", photo: "Ảnh hệ thống PCCC trong kho" },
+  { title: "Camera 24/7", body: "Giám sát liên tục toàn bộ khu kho và lối ra vào.", photo: "Ảnh màn hình camera giám sát kho", art: art("safe-camera") },
+  { title: "Hệ thống PCCC", body: "Đầu báo khói, bình chữa cháy và lối thoát hiểm trong khu kho.", photo: "Ảnh hệ thống PCCC trong kho", art: art("safe-fire") },
 ];
 
 export const SEAL_STEPS = [
@@ -92,10 +103,11 @@ export const SEAL_STEPS = [
     title: "Khóa seal niêm phong",
     body: "Mỗi thùng được khóa bằng seal có số riêng ngay tại nhà bạn. Seal còn nguyên = thùng chưa bị mở.",
     photo: "Ảnh khóa seal có số in trên nắp thùng",
+    art: art("seal-lock"),
   },
-  { title: "Tem mã QR", body: "Dán tem QR định danh – quét là biết thùng của ai, chứa gì, đang ở kệ nào.", photo: "Ảnh tem QR dán cạnh thùng" },
-  { title: "Chụp ảnh từng kiện", body: "Chụp lúc đóng gói tại nhà và lúc xếp lên kệ, lưu trong mục Kho của tôi.", photo: "Ảnh nhân viên chụp thùng bằng điện thoại" },
-  { title: "Cảm biến độ ẩm", body: "Theo dõi nhiệt độ, độ ẩm khu kho đang chứa đồ của bạn ngay trên app.", photo: "Ảnh cảm biến độ ẩm gắn trên kệ" },
+  { title: "Tem mã QR", body: "Dán tem QR định danh – quét là biết thùng của ai, chứa gì, đang ở kệ nào.", photo: "Ảnh tem QR dán cạnh thùng", art: art("seal-qr") },
+  { title: "Chụp ảnh từng kiện", body: "Chụp lúc đóng gói tại nhà và lúc xếp lên kệ, lưu trong mục Kho của tôi.", photo: "Ảnh nhân viên chụp thùng bằng điện thoại", art: art("seal-photo") },
+  { title: "Cảm biến độ ẩm", body: "Theo dõi nhiệt độ, độ ẩm khu kho đang chứa đồ của bạn ngay trên app.", photo: "Ảnh cảm biến độ ẩm gắn trên kệ", art: art("seal-sensor") },
 ];
 
 /** Mức bảo hiểm theo gói (PDF tr.18). Gói S chưa có số liệu trong PDF → placeholder. */
@@ -212,6 +224,7 @@ export const TESTIMONIALS = [
     quote: "Thợ làm trễ gần một tháng mà cô chỉ bấm gia hạn là xong, không bị phạt. Nhân viên tới gói đồ kỹ lắm, cô khỏi phải khiêng.",
     rating: 5,
     photo: "Ảnh bàn giao: nhân viên dán seal thùng tại nhà cô Lan",
+    art: art("t-lan"),
   },
   {
     segment: "renovation" as const,
@@ -220,6 +233,7 @@ export const TESTIMONIALS = [
     quote: "Lần trước gửi nhà người quen, sofa bị mốc. Giờ đồ để kho có máy lạnh, mở điện thoại là thấy ảnh từng món với độ ẩm kho.",
     rating: 5,
     photo: "Ảnh bàn giao: ký biên bản điện tử trên điện thoại",
+    art: art("t-hung"),
   },
   {
     segment: "student" as const,
@@ -228,6 +242,7 @@ export const TESTIMONIALS = [
     quote: "Trả phòng cũ mà phòng mới chưa nhận, gửi 5 thùng có 175.000đ một tuần, còn được miễn cọc vì có thẻ sinh viên.",
     rating: 5,
     photo: "Ảnh bàn giao: 5 thùng chuẩn dán mã QR trước cửa phòng trọ",
+    art: art("t-linh"),
   },
   {
     segment: "renovation" as const,
@@ -236,6 +251,7 @@ export const TESTIMONIALS = [
     quote: "Chú không rành điện thoại, nhắn Zalo là có người gọi lại hướng dẫn từng bước. Giấy tờ nhà được để thùng riêng, niêm phong kỹ.",
     rating: 5,
     photo: "Ảnh bàn giao: thùng giấy tờ niêm phong seal riêng",
+    art: art("t-tu"),
   },
   {
     segment: "student" as const,
@@ -244,6 +260,7 @@ export const TESTIMONIALS = [
     quote: "Cần lấy gấp thùng giấy tờ giữa chừng, đặt rút đồ lẻ buổi sáng thì chiều đã có người giao tới.",
     rating: 4,
     photo: "Ảnh bàn giao: giao lại 1 thùng tài liệu tại nhà",
+    art: art("t-minh"),
   },
   {
     segment: "student" as const,
@@ -252,6 +269,7 @@ export const TESTIMONIALS = [
     quote: "Cả dãy trọ đặt chung 16 thùng nên được giảm phí vận chuyển. Tụi mình tự gói trước, nhân viên tới quét QR là xong.",
     rating: 5,
     photo: "Ảnh bàn giao: nhóm sinh viên bàn giao thùng tại dãy trọ",
+    art: art("t-thao"),
   },
 ];
 

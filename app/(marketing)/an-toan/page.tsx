@@ -19,7 +19,8 @@ import {
   Warehouse,
   type LucideIcon,
 } from "lucide-react";
-import { ImagePlaceholder, SectionHeading } from "@/components/brand";
+import { SectionHeading } from "@/components/brand";
+import { Illustration } from "@/components/illustrations";
 import { buttonVariants } from "@/components/ui/button";
 import { Chip, Container, CtaBanner, PageHero, ZaloButton } from "@/components/marketing/primitives";
 import { CommitmentStrip } from "@/components/marketing/sections";
@@ -82,7 +83,7 @@ export default function SafetyPage() {
               const Icon = SAFETY_ICONS[i];
               return (
                 <article key={f.title} className="flex flex-col gap-3 rounded-[20px] border border-neutral-200 bg-white p-3.5">
-                  <ImagePlaceholder caption={f.photo} tone="stone" icon={Icon} className="h-[150px] rounded-[14px] md:h-[180px]" />
+                  <Illustration art={f.art} alt={f.photo} className="h-[150px] rounded-[14px] md:h-[180px]" />
                   <div className="flex flex-col gap-1.5 px-1 pb-2">
                     <h3 className="flex items-center gap-2 text-lg font-extrabold md:text-xl">
                       <Icon aria-hidden className="size-5 shrink-0 text-primary-700" strokeWidth={1.75} />
@@ -111,7 +112,7 @@ export default function SafetyPage() {
               const Icon = SEAL_ICONS[i];
               return (
                 <li key={s.title} className="relative flex flex-col gap-3 rounded-[20px] border border-neutral-200 bg-white p-3.5">
-                  <ImagePlaceholder caption={s.photo} tone="teal" icon={Icon} className="h-[140px] rounded-[14px] md:h-[170px]" />
+                  <Illustration art={s.art} alt={s.photo} className="h-[140px] rounded-[14px] md:h-[170px]" />
                   <div className="flex flex-col gap-2 px-1 pb-2">
                     <span className="w-fit rounded-full bg-accent-100 px-2.5 py-0.5 text-sm font-bold text-accent-800">Bước {i + 1}</span>
                     <h3 className="flex items-start gap-2 text-lg leading-snug font-extrabold md:text-xl">
@@ -141,7 +142,7 @@ export default function SafetyPage() {
               </p>
             </div>
             <div className="flex gap-3 rounded-2xl border border-neutral-200 bg-white p-3 md:w-[620px] md:max-w-[50%]">
-              <ImagePlaceholder caption="Ảnh thùng giấy tờ lúc lên kệ" tone="stone" className="size-[92px] shrink-0 rounded-xl p-1.5 text-xs md:size-[112px]" />
+              <Illustration art="doc-box" alt="Thùng giấy tờ lúc lên kệ" className="size-[92px] shrink-0 rounded-xl md:size-[112px]" />
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex items-start justify-between gap-2">
                   <div>

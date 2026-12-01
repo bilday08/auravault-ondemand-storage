@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Check, GraduationCap, House, MapPin, PackageOpen, RotateCcw, Users, type LucideIcon } from "lucide-react";
-import { ImagePlaceholder, SectionHeading } from "@/components/brand";
+import { SectionHeading } from "@/components/brand";
+import { Illustration } from "@/components/illustrations";
 import { Container, CtaBanner, PageHero } from "@/components/marketing/primitives";
 import { STEP_ICONS } from "@/components/marketing/sections";
 import { FLEX_CASES, FLOWS, HOW_IT_WORKS } from "@/lib/content";
@@ -45,7 +46,7 @@ export default function ProcessPage() {
               return (
                 <li key={s.title} className="flex flex-col gap-3.5 rounded-[20px] border border-neutral-200 bg-white p-3.5">
                   <div className="relative">
-                    <ImagePlaceholder caption={s.photo} tone={i % 2 === 0 ? "teal" : "stone"} icon={Icon} className="h-[170px] rounded-2xl pt-10 md:h-[190px]" />
+                    <Illustration art={s.art} alt={s.photo} className="h-[170px] rounded-2xl md:h-[190px]" />
                     <span className="absolute top-3 left-3 grid size-12 place-items-center rounded-full border-[3px] border-white bg-primary-700 text-xl font-extrabold text-white">
                       {i + 1}
                     </span>

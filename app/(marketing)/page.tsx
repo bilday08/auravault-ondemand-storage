@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Calendar, CircleHelp, Layers, ListChecks, Lock, QrCode, ShieldCheck, Smartphone, Star, Warehouse } from "lucide-react";
-import { ImagePlaceholder, SectionHeading } from "@/components/brand";
+import { ArrowRight, BadgeCheck, Calendar, CircleHelp, Layers, ListChecks, QrCode, ShieldCheck, Smartphone, Star } from "lucide-react";
+import { SectionHeading } from "@/components/brand";
+import { Illustration } from "@/components/illustrations";
 import { buttonVariants } from "@/components/ui/button";
 import { QuickQuote } from "@/components/pricing/quick-quote";
 import { Chip, Container, CtaBanner, EstimateButton, HumanHelpCard, ZaloButton } from "@/components/marketing/primitives";
@@ -36,12 +37,11 @@ export default function HomePage() {
               <Chip icon={QrCode}>Seal + mã QR từng thùng</Chip>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <ImagePlaceholder caption="Ảnh nhân viên Aura Vault đóng gói, dán seal tại nhà khách" tone="teal" icon={Lock} className="h-[180px] rounded-[20px] md:h-[200px]" />
-              <ImagePlaceholder
-                caption="Ảnh kệ kho cao, khô ráo, thùng dán mã QR"
-                tone="stone"
-                icon={Warehouse}
-                className="hidden h-[200px] rounded-[20px] sm:flex"
+              <Illustration art="home-packing" alt="Nhân viên Aura Vault đóng gói, dán seal tại nhà khách" className="h-[180px] rounded-[20px] md:h-[200px]" />
+              <Illustration
+                art="home-shelves"
+                alt="Kệ kho cao, khô ráo, thùng dán mã QR"
+                className="hidden h-[200px] rounded-[20px] sm:block"
               />
             </div>
           </div>

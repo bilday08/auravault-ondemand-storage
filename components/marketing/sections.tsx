@@ -20,7 +20,7 @@ import {
   Video,
   Warehouse,
 } from "lucide-react";
-import { ImagePlaceholder } from "@/components/brand";
+import { Illustration, type ArtKey } from "@/components/illustrations";
 import { buttonVariants } from "@/components/ui/button";
 import { COMMITMENTS } from "@/lib/site";
 import { HOW_IT_WORKS, SEGMENT_TAG, SEGMENTS, TESTIMONIALS, VAULT_FEATURES } from "@/lib/content";
@@ -110,7 +110,7 @@ export function SegmentCards() {
         const Icon = s.key === "renovation" ? House : GraduationCap;
         return (
           <article key={s.key} className="flex flex-col gap-[18px] rounded-[24px] border border-neutral-200 bg-white p-4 shadow-sm md:p-5">
-            <ImagePlaceholder caption={s.photo} tone={s.key === "renovation" ? "stone" : "amber"} icon={Icon} className="h-[180px] md:h-[220px]" />
+            <Illustration art={s.art} alt={s.photo} className="h-[180px] md:h-[220px]" />
             <div className="flex flex-1 flex-col gap-3.5 px-1 pb-1 md:px-2 md:pb-2">
               <div className="flex items-center gap-3">
                 <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-primary-100 text-primary-700" aria-hidden>
@@ -174,10 +174,10 @@ export function VaultFeatureList() {
   );
 }
 
-const PREVIEW_BOXES = [
-  { code: "AV-GV-0142", label: "Sách vở & album ảnh", status: "Đã nhập kho", photo: "Ảnh thùng" },
-  { code: "AV-GV-0151", label: "Giấy tờ nhà đất", status: "Đã nhập kho", photo: "Ảnh thùng" },
-  { code: "AV-GV-0158", label: "Tủ lạnh (nội thất)", status: "Đang giao", photo: "Ảnh món" },
+const PREVIEW_BOXES: { code: string; label: string; status: string; art: ArtKey }[] = [
+  { code: "AV-GV-0142", label: "Sách vở & album ảnh", status: "Đã nhập kho", art: "thumb-books" },
+  { code: "AV-GV-0151", label: "Giấy tờ nhà đất", status: "Đã nhập kho", art: "doc-box" },
+  { code: "AV-GV-0158", label: "Tủ lạnh (nội thất)", status: "Đang giao", art: "thumb-fridge" },
 ];
 
 /** Mockup điện thoại xem trước "Kho của tôi" (dữ liệu minh họa). */
@@ -230,10 +230,7 @@ export function VaultPreview() {
           <div className="flex flex-col gap-2">
             {PREVIEW_BOXES.map((b) => (
               <div key={b.code} className="flex items-center gap-2.5 rounded-[14px] border border-neutral-200 bg-white p-2">
-                <div className="flex size-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-[10px] bg-neutral-150 text-[#5c5142]">
-                  <Camera className="size-4" aria-hidden />
-                  <span className="text-[11px] leading-tight font-semibold">{b.photo}</span>
-                </div>
+                <Illustration art={b.art} alt={`Ảnh ${b.label}`} className="size-14 shrink-0 rounded-[10px]" />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <p className="text-xs font-bold text-neutral-600">{b.code}</p>
                   <p className="text-sm leading-tight font-extrabold">{b.label}</p>
@@ -273,7 +270,7 @@ export function TestimonialCard({ t, className }: { t: Testimonial; className?: 
   const TagIcon = t.segment === "renovation" ? House : GraduationCap;
   return (
     <figure className={cn("flex h-full flex-col gap-3.5 rounded-[20px] border border-neutral-200 bg-white p-4", className)}>
-      <ImagePlaceholder caption={t.photo} tone="stone" className="h-[168px] rounded-[14px]" />
+      <Illustration art={t.art} alt={t.photo} className="h-[168px] rounded-[14px]" />
       <div className="flex items-center gap-2" aria-label={`${t.rating} trên 5 sao`}>
         <span className="flex gap-0.5" aria-hidden>
           {Array.from({ length: 5 }).map((_, i) => (
