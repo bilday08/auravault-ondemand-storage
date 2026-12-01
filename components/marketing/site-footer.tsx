@@ -56,9 +56,11 @@ export function SiteFooter() {
                   Zalo: Aura Vault – tư vấn 1-1
                 </a>
               </li>
-              <li className="flex items-center gap-2.5 text-primary-100">
-                <Mail aria-hidden className="size-5 shrink-0 text-accent-300" strokeWidth={1.75} />
-                {SITE.email}
+              <li>
+                <a href={`mailto:${SITE.email}`} className="flex items-center gap-2.5 text-primary-100 hover:text-white hover:underline">
+                  <Mail aria-hidden className="size-5 shrink-0 text-accent-300" strokeWidth={1.75} />
+                  {SITE.email}
+                </a>
               </li>
             </ul>
           </div>

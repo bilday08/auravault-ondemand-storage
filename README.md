@@ -26,7 +26,7 @@ npm run dev                   # http://localhost:3000
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Project Settings → API Keys → Publishable key |
 | `SUPABASE_SECRET_KEY` | Project Settings → API Keys → Secret key (chỉ server) |
 | `SUPABASE_DB_URL` | Nút **Connect** → Session pooler (chỉ dùng local cho migration) |
-| `NEXT_PUBLIC_ZALO_URL`, `NEXT_PUBLIC_HOTLINE` | Thông tin liên hệ hiển thị |
+| `NEXT_PUBLIC_ZALO_URL` | Link Zalo tư vấn (hotline, email nằm trong `lib/site.ts`) |
 | `DEMO_ADMIN_PASSWORD` | Tự đặt — mật khẩu tài khoản `admin.demo@auravault.test` |
 
 Đăng ký tạo tài khoản qua Admin API (email đánh dấu đã xác nhận) nên **không cần tắt "Confirm email"** trong Supabase — người dùng thử đăng ký là dùng được ngay.
@@ -35,7 +35,7 @@ Tài khoản khách demo (công khai, nút "Dùng tài khoản demo"): `khach.de
 
 ## Deploy (Vercel)
 
-Import repo trên Vercel → thêm env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_ZALO_URL`, `NEXT_PUBLIC_HOTLINE`) → Deploy. Mỗi lần push `main` sẽ tự deploy.
+Import repo trên Vercel → thêm env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_ZALO_URL`) → Deploy. Mỗi lần push `main` sẽ tự deploy.
 
 ## Kiểm tra
 

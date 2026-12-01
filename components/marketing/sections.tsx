@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -270,7 +271,20 @@ export function TestimonialCard({ t, className }: { t: Testimonial; className?: 
   const TagIcon = t.segment === "renovation" ? House : GraduationCap;
   return (
     <figure className={cn("flex h-full flex-col gap-3.5 rounded-[20px] border border-neutral-200 bg-white p-4", className)}>
-      <Illustration art={t.art} alt={t.photo} className="h-[168px] rounded-[14px]" />
+      {"image" in t && t.image ? (
+        <div className="relative h-[168px] overflow-hidden rounded-[14px] bg-neutral-150">
+          <Image
+            src={t.image.src}
+            alt={t.photo.replace(/^Ảnh bàn giao:\s*/, "Ảnh bàn giao – ")}
+            fill
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: t.image.position }}
+          />
+        </div>
+      ) : (
+        <Illustration art={t.art} alt={t.photo} className="h-[168px] rounded-[14px]" />
+      )}
       <div className="flex items-center gap-2" aria-label={`${t.rating} trên 5 sao`}>
         <span className="flex gap-0.5" aria-hidden>
           {Array.from({ length: 5 }).map((_, i) => (

@@ -225,6 +225,7 @@ export const TESTIMONIALS = [
     rating: 5,
     photo: "Ảnh bàn giao: nhân viên dán seal thùng tại nhà cô Lan",
     art: art("t-lan"),
+    image: { src: "/images/danh-gia/co-lan.jpg", position: "50% 35%" },
   },
   {
     segment: "renovation" as const,
@@ -232,8 +233,9 @@ export const TESTIMONIALS = [
     context: "Thủ Đức · Xây thêm tầng, gửi gói Sửa nhà Phố",
     quote: "Lần trước gửi nhà người quen, sofa bị mốc. Giờ đồ để kho có máy lạnh, mở điện thoại là thấy ảnh từng món với độ ẩm kho.",
     rating: 5,
-    photo: "Ảnh bàn giao: ký biên bản điện tử trên điện thoại",
+    photo: "Ảnh bàn giao: nhân viên cho anh Hùng xem ảnh từng thùng trên máy tính bảng",
     art: art("t-hung"),
+    image: { src: "/images/danh-gia/anh-hung.jpg", position: "50% 40%" },
   },
   {
     segment: "student" as const,
@@ -241,8 +243,9 @@ export const TESTIMONIALS = [
     context: "Bình Thạnh · Sinh viên chuyển trọ, gửi 2 tuần",
     quote: "Trả phòng cũ mà phòng mới chưa nhận, gửi 5 thùng có 175.000đ một tuần, còn được miễn cọc vì có thẻ sinh viên.",
     rating: 5,
-    photo: "Ảnh bàn giao: 5 thùng chuẩn dán mã QR trước cửa phòng trọ",
+    photo: "Ảnh bàn giao: nhân viên nhận thùng dán mã QR của Linh tại dãy trọ",
     art: art("t-linh"),
+    image: { src: "/images/danh-gia/linh.jpg", position: "72% 40%" },
   },
   {
     segment: "renovation" as const,

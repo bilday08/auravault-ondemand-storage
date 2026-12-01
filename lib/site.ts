@@ -3,9 +3,9 @@ export const SITE = {
   tagline: "Kho riêng trong điện thoại",
   vision: "Biến việc cất giữ đồ đạc thành dịch vụ tin cậy, nhìn thấy được và không tốn công",
   zaloUrl: process.env.NEXT_PUBLIC_ZALO_URL || "https://zalo.me/0900000000",
-  hotline: process.env.NEXT_PUBLIC_HOTLINE || "1900 xxxx",
+  hotline: "1900 0000",
   address: "[Địa chỉ kho], TP. Hồ Chí Minh",
-  email: "[Email liên hệ]",
+  email: "auravault.hcm@gmail.com",
 };
 
 export const NAV = [
