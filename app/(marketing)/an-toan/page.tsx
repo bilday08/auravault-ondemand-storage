@@ -10,9 +10,7 @@ import {
   GraduationCap,
   House,
   Lock,
-  MapPin,
   Package,
-  Play,
   QrCode,
   ShieldCheck,
   TriangleAlert,
@@ -25,6 +23,7 @@ import { ImagePlaceholder, SectionHeading } from "@/components/brand";
 import { buttonVariants } from "@/components/ui/button";
 import { Chip, Container, CtaBanner, PageHero, ZaloButton } from "@/components/marketing/primitives";
 import { CommitmentStrip } from "@/components/marketing/sections";
+import { WarehouseVideo } from "@/components/marketing/warehouse-video";
 import { COMPENSATION_RULES, INSURANCE_TABLE, SAFETY_FEATURES, SEAL_STEPS } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -63,23 +62,7 @@ export default function SafetyPage() {
               </Link>
             </div>
           </PageHero>
-          <div
-            role="img"
-            aria-label="Video tham quan kho Aura Vault"
-            className="relative flex h-[200px] flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[24px] bg-primary-800 p-4 text-center [background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0.05)_0_2px,transparent_2px_16px)] md:h-[420px]"
-          >
-            <span className="inline-flex min-h-14 items-center gap-3 rounded-full bg-white py-2 pr-6 pl-2 text-lg font-extrabold text-primary-800 shadow-xl md:min-h-16 md:pr-[26px] md:pl-3">
-              <span className="grid size-10 place-items-center rounded-full bg-accent-500 text-on-accent">
-                <Play aria-hidden className="size-5" />
-              </span>
-              Xem video tham quan kho
-            </span>
-            <span className="max-w-[420px] text-[15px] font-semibold text-primary-100">Video kho: lối vào, kệ cao, khu máy lạnh, PCCC, camera</span>
-            <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1.5 text-sm font-bold text-white">
-              <MapPin aria-hidden className="size-4 text-accent-300" />
-              {SITE.address.replace(", TP. Hồ Chí Minh", ", TP.HCM")}
-            </span>
-          </div>
+          <WarehouseVideo address={SITE.address.replace(", TP. Hồ Chí Minh", ", TP.HCM")} />
         </Container>
       </section>
 
