@@ -187,16 +187,19 @@ export function BoxRow({
     fragile: box.fragile,
   };
   const [v, setV] = useState(initial);
-  const saved = useRef(JSON.stringify(initial));
+  const saved = useRef(initial);
   const { pending, run } = useAction();
   const [uploading, setUploading] = useState<Stage | null>(null);
   const router = useRouter();
 
+  // Chỉ gửi các ô đã đổi so với lần lưu trước để không ghi đè dữ liệu server mới hơn.
   function save(next = v) {
-    const key = JSON.stringify(next);
-    if (key === saved.current) return;
-    saved.current = key;
-    run(() => updateBox(box.id, next) as Promise<Result>, { silent: true });
+    const changed = Object.fromEntries(
+      (Object.keys(next) as (keyof typeof next)[]).filter((k) => next[k] !== saved.current[k]).map((k) => [k, next[k]]),
+    ) as Partial<typeof next>;
+    if (!Object.keys(changed).length) return;
+    saved.current = next;
+    run(() => updateBox(box.id, changed) as Promise<Result>, { silent: true });
   }
 
   async function upload(stage: Stage, file: File) {

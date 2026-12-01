@@ -98,23 +98,23 @@ const boxSchema = z.object({
   fragile: z.boolean(),
 });
 
-export async function updateBox(boxId: string, payload: z.input<typeof boxSchema>): Promise<ActionResult> {
+/** Chỉ cập nhật các trường được gửi lên — tránh ghi đè giá trị cũ (vd. khu kho vừa gán cho cả đơn). */
+export async function updateBox(boxId: string, payload: Partial<z.input<typeof boxSchema>>): Promise<ActionResult> {
   await requireAdmin();
-  const parsed = boxSchema.safeParse(payload);
+  const parsed = boxSchema.partial().safeParse(payload);
   if (!parsed.success) return fail(parsed.error.issues[0].message);
   const v = parsed.data;
+  const patch: Record<string, unknown> = {};
+  if (v.label !== undefined) patch.label = v.label;
+  if (v.items !== undefined) patch.items = v.items.split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
+  if (v.seal_no !== undefined) patch.seal_no = v.seal_no || null;
+  if (v.shelf !== undefined) patch.shelf = v.shelf || null;
+  if (v.zone_id !== undefined) patch.zone_id = v.zone_id || null;
+  if (v.fragile !== undefined) patch.fragile = v.fragile;
+  if (!Object.keys(patch).length) return { ok: true };
   const db = createAdminClient();
-  await db
-    .from("boxes")
-    .update({
-      label: v.label,
-      items: v.items.split(/[,\n]/).map((s) => s.trim()).filter(Boolean),
-      seal_no: v.seal_no || null,
-      shelf: v.shelf || null,
-      zone_id: v.zone_id || null,
-      fragile: v.fragile,
-    })
-    .eq("id", boxId);
+  const { error } = await db.from("boxes").update(patch).eq("id", boxId);
+  if (error) return fail("Không lưu được thông tin thùng");
   refresh();
   return { ok: true, message: "Đã lưu thông tin thùng" };
 }

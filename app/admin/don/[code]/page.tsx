@@ -307,7 +307,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/don/[
               <tbody>
                 {boxes.map((b) => (
                   <BoxRow
-                    key={b.id}
+                    key={`${b.id}-${b.zone_id ?? ""}`}
                     box={b}
                     zones={zones}
                     photos={photos.filter((p) => p.box_id === b.id).map((p) => ({ id: p.id, stage: p.stage, url: urls[p.storage_path] }))}
